@@ -291,10 +291,10 @@ export function vue3D(canvas, opt = {}) {
   [["p", 3, 0], ["n", 3, 12], ["t", 3, 24], ["g", 2, 36]].forEach(([n, k, o]) => { const l = gl.getAttribLocation(A, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 44, o); });
   const vaoSol = gl.createVertexArray(), sb = gl.createBuffer(); gl.bindVertexArray(vaoSol); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); { const l = gl.getAttribLocation(O, "q"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); }
   let M, P, ech = 1, VP, R, W = 0, Hh = 0;
-  const v = { yaw: opt.yaw ?? -0.62, pitch: opt.pitch ?? 0.3, roulis: opt.roulis ?? 0.16, tour: 0, mat: "inox", coupe: false, taille: 1, dx: 0, dy: 0 };
+  const v = { yaw: opt.yaw ?? -0.62, pitch: opt.pitch ?? 0.3, roulis: opt.roulis ?? 0.16, tour: 0, mat: "inox", coupe: false, taille: 1, dx: 0, dy: 0, finesse: 1 };
   v.charger = (p) => { P = p; M = maillage(p); ech = 2.3 / Math.hypot(p.L, p.Rmax * 2 * 0.95) / (1 + 0.42 * Math.min(1, (p.Rmax / p.L) * 1.1) ** 1.5); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, M.V, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, M.I, gl.DYNAMIC_DRAW); };
   v.dessiner = () => {
-    const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, r.width > 1600 ? 1.5 : 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h || !M) return;
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, r.width > 1600 ? 1.5 : 2) * v.finesse, w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h || !M) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } W = r.width; Hh = r.height;
     // Caméra fixe, légèrement plongeante ; la pièce tourne comme dans la main.
     const el = 0.16, D = 6.2, cam = [0, Math.sin(el) * D, Math.cos(el) * D], as = w / h, fy = 3.9 * v.taille * Math.min(1, as / (opt.large ?? 1.15)), fx = fy / as, ce = Math.cos(el), se = Math.sin(el), n = 1, f = 14;

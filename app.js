@@ -132,8 +132,12 @@ function reperer() {
   for (const x of P.reperes) { const p = f(x.z, x.r), h = f(x.z, x.r + k * x.h * 0.55), droite = h[0] < W - 90; o += l(p, h) + `<line x1="${h[0]}" y1="${h[1]}" x2="${h[0] + (droite ? 64 : -64)}" y2="${h[1]}"/><circle class="fl" cx="${p[0]}" cy="${p[1]}" r="3"/><text x="${h[0] + (droite ? 6 : -60)}" y="${h[1] - 7}">Ø ${nb(x.t)}</text>`; }
   rep.innerHTML = o;
 }
+image.lentes = 0;
 function image(t) {
-  boucle = 0; if (!hero) return; const dt = Math.min(0.05, (t - av) / 1000 || 0); av = t;
+  boucle = 0; if (!hero) return; const pas = t - av, dt = Math.min(0.05, pas / 1000 || 0); av = t;
+  // Machine lente : le rendu s'allège avant de ralentir la page
+  if (pas > 75 && pas < 900) image.lentes++; else if (image.lentes) image.lentes--;
+  if (image.lentes > 5 && hero.finesse > 0.45) { image.lentes = 0; hero.finesse *= 0.7; iso.finesse *= 0.7; }
   if (!pause) for (const v of [hero, iso]) v.tour += dt * 0.32;
   if (vues.has(scene)) { hero.dessiner(); reperer(); } if (vues.has($(".iso"))) iso.dessiner();
   if (!pause && vues.size && !document.hidden) boucle = requestAnimationFrame(image);
