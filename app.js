@@ -143,7 +143,7 @@ function image(t) {
   if (!pause && vues.size && !document.hidden) boucle = requestAnimationFrame(image);
 }
 function demander() { if (hero && !boucle) boucle = requestAnimationFrame(image); }
-function sans3D() { hero = iso = null; scene.classList.remove("vive"); scene.removeAttribute("tabindex"); document.body.classList.add("sans-3d"); $(".scene-actions").hidden = true; rep.innerHTML = ""; }
+function sans3D() { hero = iso = null; scene.classList.remove("vive"); scene.removeAttribute("tabindex"); document.body.classList.add("sans-3d"); $(".scene-actions").hidden = true; rep.innerHTML = ""; $("#vue").hidden = true; if (prete) $(".secours").innerHTML = dessin(P, 900, 360, { cotes: false }); }
 $("#outil").hidden = false; $("#jointe").hidden = false;
 hero = vue3D($("#vue"), { ...POSE, large: 1.5, perdu: sans3D }); iso = hero && vue3D($("#iso"), { yaw: -0.62, pitch: 0.34, roulis: 0.1, large: 0.92, perdu: sans3D });
 if (iso) {
