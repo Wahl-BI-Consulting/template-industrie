@@ -1,1034 +1,233 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="OSTRANE Précision SA — usinage de précision, Jura suisse. Démonstration réalisée par Wahl BI Consulting.">
-<link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'><path%20d='M12%202.5%203.5%207v10L12%2021.5%2020.5%2017V7Z'%20fill='%230E1216'%20stroke='%2382B4D8'%20stroke-width='1.6'/><circle%20cx='12'%20cy='12'%20r='2.4'%20fill='%23FF6A13'/></svg>">
-<title>OSTRANE Précision SA — Usinage de précision, Jura suisse</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>OSTRANE Précision SA : usinage de précision à Delémont</title>
+<meta name="description" content="Tournage et fraisage de précision à Delémont, de 1 à 50’000 pièces. Dessinez votre axe, bague ou buse en ligne : plan coté, masse et ajustements ISO.">
 <link rel="canonical" href="https://industrie.wahl-bi-consulting.ch/">
+<meta name="theme-color" content="#E8EAEC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2315181C'/%3E%3Cpath d='M4 13h5V7h5v3h14v12H14v3H9v-6H4z' fill='%23E8EAEC'/%3E%3Cpath d='M2 16h28' stroke='%23D24600' stroke-width='1.6' stroke-dasharray='6 2 2 2'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="OSTRANE Précision SA">
 <meta property="og:url" content="https://industrie.wahl-bi-consulting.ch/">
-<meta property="og:title" content="OSTRANE Précision SA — Usinage de précision, Jura suisse">
-<meta property="og:description" content="Site de démonstration fictif&nbsp;: usinage de précision, Jura suisse. Démonstration réalisée par Wahl BI Consulting.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="OSTRANE Précision SA — Usinage de précision, Jura suisse">
-<meta name="twitter:description" content="Site de démonstration fictif&nbsp;: usinage de précision, Jura suisse. Démonstration réalisée par Wahl BI Consulting.">
-<style>
-  /* ============================================================
-     OSTRANE PRÉCISION SA — site vitrine de DÉMONSTRATION (fictif)
-     Réalisé par Wahl BI Consulting.
-     Parti pris : « plan technique / blueprint » — monde sombre
-     assumé (écran de bureau d'études rétro-éclairé), thème unique.
-     100% autonome : aucune requête externe, aucune photo.
-     ============================================================ */
-
-  :root{
-    color-scheme: dark;
-    --graphite:#0E1216;
-    --steel-900:#11171E;
-    --steel-800:#161D25;
-    --steel-700:#1E2833;
-    --steel-600:#2A3742;
-    --line:#38495A;
-    --line-soft:rgba(130,180,216,.10);
-    --line-grid:rgba(130,180,216,.055);
-    --blue:#82B4D8;
-    --blue-dim:#5C8099;
-    --orange:#FF6A13;
-    --orange-soft:#FF8A45;
-    --orange-glow:rgba(255,106,19,.22);
-    --white:#EDF2F6;
-    --muted:#9BB0C1;
-    --muted-dim:#7C91A2;
-    --blue-text:#6C92AD;
-    --line-input:#5E7386;
-
-    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Mono", "Consolas", "Menlo", monospace;
-
-    --maxw:1200px;
-    --pad:clamp(1.15rem, 4vw, 2.5rem);
-    --radius:3px;
-  }
-
-  *,*::before,*::after{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top:76px; }
-  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
-
-  html,body{ margin:0; padding:0; }
-  body{
-    background:var(--graphite);
-    color:var(--white);
-    font-family:var(--sans);
-    font-size:clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    /* Grille blueprint discrète : fine + majeure */
-    background-image:
-      linear-gradient(var(--line-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line-grid) 1px, transparent 1px),
-      linear-gradient(var(--line-soft) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-    background-size:26px 26px, 26px 26px, 130px 130px, 130px 130px;
-    background-position:center top;
-  }
-
-  ::selection{ background:var(--orange); color:#120a04; }
-
-  a{ color:var(--blue); text-decoration:none; }
-  a:hover{ color:var(--orange-soft); }
-
-  :focus-visible{
-    outline:2px solid var(--orange);
-    outline-offset:3px;
-    border-radius:2px;
-  }
-
-  h1,h2,h3,h4{ margin:0; line-height:1.08; text-wrap:balance; letter-spacing:-0.015em; }
-  p{ margin:0; }
-  img,svg{ max-width:100%; display:block; }
-
-  .skip{
-    position:absolute; left:-999px; top:0; z-index:200;
-    background:var(--orange); color:#120a04; padding:.6rem 1rem;
-    font-family:var(--mono); font-weight:700; font-size:.8rem;
-  }
-  .skip:focus{ left:12px; top:12px; }
-
-  .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
-
-  /* ---- Eyebrow / zone references (mono) ---- */
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
-    color:var(--blue-text);
-    display:inline-flex; align-items:center; gap:.7rem;
-  }
-  .eyebrow::before{
-    content:""; width:26px; height:1px; background:var(--orange); display:inline-block;
-  }
-  .eyebrow .zone{ color:var(--orange); }
-
-  .mono{ font-family:var(--mono); }
-  .tnum{ font-variant-numeric:tabular-nums; }
-
-  /* =========================================================
-     HEADER
-     ========================================================= */
-  header.site{
-    position:sticky; top:0; z-index:100;
-    background:rgba(14,18,22,.82);
-    backdrop-filter:blur(9px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{
-    display:flex; align-items:center; gap:1.5rem;
-    min-height:66px;
-  }
-  .brand{ display:flex; align-items:baseline; gap:.6rem; margin-right:auto; }
-  .brand .mark{
-    font-weight:800; font-size:1.22rem; letter-spacing:.02em; color:var(--white);
-    display:inline-flex; align-items:center; gap:.5rem;
-  }
-  .brand .mark svg{ width:22px; height:22px; }
-  .brand .tag{
-    font-family:var(--mono); font-size:.66rem; letter-spacing:.22em; text-transform:uppercase;
-    color:var(--muted-dim); border-left:1px solid var(--line); padding-left:.6rem;
-  }
-  .nav-links{ display:flex; gap:1.4rem; align-items:center; }
-  .nav-links a{
-    color:var(--muted); font-size:.9rem; font-weight:500; letter-spacing:.01em;
-    padding:.3rem 0; position:relative;
-  }
-  .nav-links a:hover{ color:var(--white); }
-  .nav-links a::after{
-    content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0; background:var(--orange);
-    transition:width .22s ease;
-  }
-  .nav-links a:hover::after{ width:100%; }
-
-  .btn{
-    font-family:var(--sans); font-weight:700; font-size:.9rem;
-    display:inline-flex; align-items:center; gap:.5rem;
-    padding:.68rem 1.15rem; border-radius:var(--radius);
-    border:1px solid transparent; cursor:pointer; white-space:nowrap;
-    transition:transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
-  }
-  .btn-primary{
-    background:var(--orange); color:#120a04;
-    box-shadow:0 0 0 1px rgba(255,106,19,.4), 0 8px 22px -10px var(--orange-glow);
-  }
-  .btn-primary:hover{ background:var(--orange-soft); transform:translateY(-2px); box-shadow:0 10px 26px -8px var(--orange-glow); }
-  .btn-ghost{
-    background:transparent; color:var(--white); border-color:var(--line);
-  }
-  .btn-ghost:hover{ border-color:var(--blue); color:var(--white); transform:translateY(-2px); }
-  .btn svg{ width:15px; height:15px; }
-
-  @media (max-width:840px){
-    html{ scroll-padding-top:104px; }
-    .nav{ flex-wrap:wrap; row-gap:0; padding-top:.45rem; }
-    .nav-links{ order:3; width:100%; overflow-x:auto; gap:1.2rem; padding-bottom:.35rem; scrollbar-width:none; }
-    .nav-links a{ white-space:nowrap; }
-  }
-  @media (max-width:480px){
-    .brand .tag{ display:none; }
-  }
-
-  /* =========================================================
-     HERO
-     ========================================================= */
-  .hero{ position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
-  .hero::after{
-    /* halo orange froid en coin, discret */
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(60% 90% at 82% 8%, rgba(255,106,19,.10), transparent 60%);
-  }
-  .hero-grid{
-    display:grid; grid-template-columns:1.02fr 1fr; gap:clamp(1.5rem,4vw,3.5rem);
-    align-items:center;
-    padding-block:clamp(2.6rem, 6vw, 5rem);
-    position:relative; z-index:1;
-  }
-  .hero-copy{ animation:rise .7s cubic-bezier(.2,.7,.2,1) both; }
-  .hero h1{
-    font-size:clamp(2.35rem, 1.4rem + 3.9vw, 4.35rem);
-    font-weight:800; margin-top:1.1rem; letter-spacing:-0.03em;
-  }
-  .hero h1 .accent{ color:var(--orange); }
-  .hero h1 .micron{
-    display:block; font-family:var(--mono); font-weight:600;
-    font-size:clamp(.9rem,.7rem+.9vw,1.35rem); letter-spacing:.02em; color:var(--blue);
-    margin-top:.8rem;
-  }
-  .hero .lede{
-    color:var(--muted); font-size:clamp(1rem,.95rem+.3vw,1.18rem);
-    max-width:46ch; margin-top:1.35rem;
-  }
-  .hero-cta{ display:flex; flex-wrap:wrap; gap:.85rem; margin-top:2rem; }
-
-  .specrail{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
-    margin-top:2.4rem; border:1px solid var(--line); background:var(--line);
-    border-radius:var(--radius); overflow:hidden;
-  }
-  .specrail div{
-    background:var(--steel-800); padding:.85rem 1rem;
-  }
-  .specrail .k{ font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted-dim); }
-  .specrail .v{ font-family:var(--mono); font-size:1.05rem; font-weight:600; color:var(--white); margin-top:.25rem; }
-  .specrail .v b{ color:var(--orange); font-weight:700; }
-
-  /* Cadre du dessin technique (hero) */
-  .drawing{
-    position:relative;
-    border:1px solid var(--line);
-    background:
-      linear-gradient(0deg, rgba(130,180,216,.05), rgba(130,180,216,.05)),
-      var(--steel-900);
-    border-radius:var(--radius);
-    padding:14px;
-    animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) both;
-    box-shadow:0 26px 60px -34px rgba(0,0,0,.9), inset 0 0 0 1px rgba(130,180,216,.06);
-  }
-  .drawing::before,.drawing::after{
-    content:""; position:absolute; width:12px; height:12px; border:1px solid var(--blue-dim); opacity:.6;
-  }
-  .drawing::before{ left:5px; top:5px; border-right:0; border-bottom:0; }
-  .drawing::after{ right:5px; bottom:5px; border-left:0; border-top:0; }
-  .drawing svg{ width:100%; height:auto; }
-
-  @media (max-width:860px){
-    .hero-grid{ grid-template-columns:1fr; }
-    .drawing{ order:-1; }
-  }
-
-  /* SVG technique — classes de trait pilotées par les tokens */
-  .ol{ fill:none; stroke:var(--blue); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
-  .ol2{ fill:none; stroke:var(--blue-dim); stroke-width:1.1; }
-  .hid{ fill:none; stroke:var(--blue-dim); stroke-width:1; stroke-dasharray:6 4; opacity:.75; }
-  .cl{ fill:none; stroke:var(--orange-soft); stroke-width:.9; stroke-dasharray:14 4 2 4; opacity:.55; }
-  .ht{ fill:none; stroke:var(--blue-dim); stroke-width:.7; opacity:.5; }
-  .dm{ fill:none; stroke:var(--orange); stroke-width:.9; }
-  .ah{ fill:var(--orange); }
-  .tx{ fill:var(--muted); font-family:var(--mono); font-size:12px; }
-  .txw{ fill:var(--white); font-family:var(--mono); font-size:12.5px; font-weight:600; }
-  .txo{ fill:var(--orange); font-family:var(--mono); font-size:12px; }
-  .gdt{ fill:none; stroke:var(--blue); stroke-width:1; }
-  .fillp{ fill:rgba(130,180,216,.045); stroke:none; }
-  @media (prefers-reduced-motion:no-preference){
-    .draw{ stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 1.6s .35s ease forwards; }
-  }
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-
-  /* =========================================================
-     Divider « ligne de cote »
-     ========================================================= */
-  .dimdiv{
-    display:flex; align-items:center; gap:0; color:var(--line);
-    margin:0; padding-block:0;
-  }
-  .dimdiv .seg{ flex:1; height:1px; background:var(--line); position:relative; }
-  .dimdiv .seg::before,.dimdiv .seg::after{
-    content:""; position:absolute; top:-4px; width:1px; height:9px; background:var(--blue-dim);
-  }
-  .dimdiv .seg::before{ left:0; }
-  .dimdiv .seg::after{ right:0; }
-  .dimdiv .lbl{
-    font-family:var(--mono); font-size:.7rem; letter-spacing:.18em; color:var(--muted-dim);
-    padding:0 1rem; white-space:nowrap; text-transform:uppercase;
-  }
-
-  /* =========================================================
-     SECTION scaffolding
-     ========================================================= */
-  section{ padding-block:clamp(3.2rem, 7vw, 6rem); position:relative; }
-  .sec-head{ max-width:64ch; margin-bottom:2.6rem; }
-  .sec-head h2{
-    font-size:clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); font-weight:800; margin-top:.9rem;
-  }
-  .sec-head p{ color:var(--muted); margin-top:.9rem; font-size:1.06rem; max-width:56ch; }
-
-  /* ---- Capacités ---- */
-  .cap-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  .cap{
-    background:var(--steel-800); padding:1.7rem 1.4rem 1.5rem; position:relative;
-    transition:background .2s ease;
-  }
-  .cap:hover{ background:var(--steel-700); }
-  .cap .ref{ font-family:var(--mono); font-size:.68rem; letter-spacing:.16em; color:var(--muted-dim); }
-  .cap .icn{ width:52px; height:52px; margin:.9rem 0 1.1rem; }
-  .cap .icn svg{ width:52px; height:52px; }
-  .capstroke{ fill:none; stroke:var(--blue); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  .capaccent{ fill:none; stroke:var(--orange); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  .capdot{ fill:var(--orange); }
-  .cap:hover .capstroke{ stroke:var(--blue); }
-  .cap h3{ font-size:1.14rem; font-weight:700; }
-  .cap p{ color:var(--muted); font-size:.94rem; margin-top:.55rem; }
-  .cap .spec{
-    margin-top:1rem; padding-top:.85rem; border-top:1px dashed var(--line);
-    font-family:var(--mono); font-size:.78rem; color:var(--blue); letter-spacing:.02em;
-  }
-  .cap .spec b{ color:var(--orange); }
-  @media (max-width:940px){ .cap-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:520px){ .cap-grid{ grid-template-columns:1fr; } }
-
-  /* ---- Parc & Qualité ---- */
-  .pq{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  .pq-col{ background:var(--steel-800); padding:1.9rem clamp(1.3rem,3vw,2.1rem); }
-  .pq-col h3{ font-size:1.28rem; font-weight:700; display:flex; align-items:center; gap:.7rem; }
-  .pq-col h3 .num{ font-family:var(--mono); color:var(--orange); font-size:.9rem; }
-  .pq-list{ list-style:none; margin:1.4rem 0 0; padding:0; display:grid; gap:.05rem; }
-  .pq-list li{
-    display:grid; grid-template-columns:auto 1fr auto; gap:.9rem; align-items:baseline;
-    padding:.7rem 0; border-bottom:1px solid rgba(130,180,216,.09);
-  }
-  .pq-list li:last-child{ border-bottom:0; }
-  .pq-list .name{ color:var(--white); font-weight:500; }
-  .pq-list .name small{ display:block; color:var(--muted-dim); font-weight:400; font-size:.82rem; }
-  .pq-list .tick{ color:var(--orange); font-family:var(--mono); }
-  .pq-list .val{ font-family:var(--mono); font-size:.82rem; color:var(--blue); text-align:right; white-space:nowrap; }
-  .pq-note{
-    margin-top:1.5rem; padding:1rem 1.1rem; background:var(--steel-900);
-    border:1px solid var(--line); border-radius:2px;
-    font-size:.86rem; color:var(--muted);
-  }
-  @media (max-width:820px){ .pq{ grid-template-columns:1fr; } }
-
-  /* ---- Chiffres illustratifs ---- */
-  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  .stat{ background:var(--steel-800); padding:1.7rem 1.3rem; text-align:left; }
-  .stat .big{ font-family:var(--mono); font-weight:700; font-size:clamp(1.9rem,1.3rem+1.8vw,2.7rem); color:var(--white); line-height:1; letter-spacing:-0.02em; }
-  .stat .big span{ color:var(--orange); }
-  .stat .cap2{ margin-top:.6rem; font-size:.85rem; color:var(--muted); }
-  @media (max-width:760px){ .stats{ grid-template-columns:repeat(2,1fr); } }
-
-  /* ---- Secteurs ---- */
-  .sect-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  .sect{ background:var(--steel-800); padding:1.6rem 1.4rem; transition:background .2s ease; }
-  .sect:hover{ background:var(--steel-700); }
-  .sect .icn{ width:40px; height:40px; margin-bottom:.9rem; }
-  .sect h3{ font-size:1.05rem; font-weight:700; }
-  .sect p{ color:var(--muted); font-size:.9rem; margin-top:.4rem; }
-  .sictx{ fill:none; stroke:var(--blue); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .sicac{ fill:none; stroke:var(--orange); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .sicdot{ fill:var(--orange); }
-  @media (max-width:820px){ .sect-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:480px){ .sect-grid{ grid-template-columns:1fr; } }
-
-  /* ---- Témoignages ---- */
-  .quotes{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; }
-  .quote{
-    background:var(--steel-800); border:1px solid var(--line); border-radius:var(--radius);
-    padding:1.6rem 1.5rem; position:relative;
-  }
-  .quote::before{
-    content:"«"; font-family:var(--mono); font-size:2.4rem; color:var(--orange); line-height:.6;
-    position:absolute; top:1.1rem; right:1.2rem; opacity:.5;
-  }
-  .quote p{ color:var(--white); font-size:.98rem; }
-  .quote .who{ margin-top:1.2rem; padding-top:1rem; border-top:1px dashed var(--line); }
-  .quote .who .n{ font-weight:700; font-size:.92rem; }
-  .quote .who .r{ font-family:var(--mono); font-size:.76rem; color:var(--muted-dim); letter-spacing:.04em; margin-top:.15rem; }
-  @media (max-width:860px){ .quotes{ grid-template-columns:1fr; } }
-
-  /* ---- Contact / devis ---- */
-  .contact{ display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(1.5rem,4vw,3rem); align-items:start; }
-  .contact-info .block{ margin-bottom:1.6rem; }
-  .contact-info .k{ font-family:var(--mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); }
-  .contact-info .v{ margin-top:.35rem; color:var(--white); font-size:1.02rem; }
-  .contact-info .v a{ color:var(--white); }
-  .contact-info .v a:hover{ color:var(--orange-soft); }
-  .contact-info .v small{ color:var(--muted); font-family:var(--mono); font-size:.82rem; }
-
-  form.devis{
-    background:var(--steel-800); border:1px solid var(--line); border-radius:var(--radius);
-    padding:clamp(1.4rem,3vw,2.1rem);
-  }
-  .fgrid{ display:grid; grid-template-columns:1fr 1fr; gap:1.05rem; }
-  .field{ display:flex; flex-direction:column; gap:.4rem; }
-  .field.full{ grid-column:1 / -1; }
-  .field label{ font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-  .field label .req{ color:var(--orange); }
-  .field input,.field select,.field textarea{
-    font-family:var(--sans); font-size:.95rem; color:var(--white);
-    background:var(--steel-900); border:1px solid var(--line-input); border-radius:2px;
-    padding:.7rem .8rem; width:100%;
-    transition:border-color .16s ease, box-shadow .16s ease;
-  }
-  .field textarea{ resize:vertical; min-height:110px; }
-  .field input:focus,.field select:focus,.field textarea:focus{
-    outline:none; border-color:var(--orange); box-shadow:0 0 0 3px var(--orange-glow);
-  }
-  .field input::placeholder,.field textarea::placeholder{ color:var(--muted-dim); }
-  .field select{ appearance:none; -webkit-appearance:none;
-    background-image:linear-gradient(45deg,transparent 50%,var(--blue) 50%),linear-gradient(135deg,var(--blue) 50%,transparent 50%);
-    background-position:calc(100% - 18px) 55%, calc(100% - 13px) 55%;
-    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
-  }
-  .form-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.4rem; }
-  .form-note{ font-size:.82rem; color:var(--muted-dim); }
-  #form-sent{
-    margin-top:1.1rem; padding:.85rem 1rem; border:1px solid var(--orange);
-    background:var(--orange-glow); border-radius:2px; color:var(--white); font-size:.9rem;
-    font-family:var(--mono);
-  }
-  @media (max-width:860px){ .contact{ grid-template-columns:1fr; } }
-  @media (max-width:480px){ .fgrid{ grid-template-columns:1fr; } }
-
-  /* ---- Bandeau disclaimer ---- */
-  .disclaimer{
-    background:repeating-linear-gradient(45deg, #1a1206, #1a1206 12px, #140e04 12px, #140e04 24px);
-    border-top:1px solid var(--orange); border-bottom:1px solid var(--orange);
-  }
-  .disclaimer .wrap{ display:flex; align-items:center; gap:1rem; padding-block:1rem; }
-  .disclaimer .badge{
-    font-family:var(--mono); font-weight:700; font-size:.72rem; letter-spacing:.14em;
-    background:var(--orange); color:#120a04; padding:.35rem .6rem; border-radius:2px; white-space:nowrap;
-  }
-  .disclaimer p{ font-size:.9rem; color:var(--white); }
-
-  /* ---- Mentions légales ---- */
-  .legal{ background:var(--steel-900); border-top:1px solid var(--line); }
-  .legal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
-  .legal-grid h3{ font-family:var(--mono); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:.7rem; }
-  .legal-grid p,.legal-grid address{ font-style:normal; color:var(--muted); font-size:.9rem; line-height:1.7; }
-  .legal-grid strong{ color:var(--white); font-weight:600; }
-  @media (max-width:760px){ .legal-grid{ grid-template-columns:1fr; } }
-
-  /* ---- Footer ---- */
-  footer.site{ background:var(--graphite); border-top:1px solid var(--line); }
-  .foot{ display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding-block:2rem; }
-  .foot .cr{ font-size:.85rem; color:var(--muted-dim); }
-  .foot .cr strong{ color:var(--white); }
-  .foot .credit{
-    font-family:var(--mono); font-size:.82rem; color:var(--muted);
-    display:inline-flex; align-items:center; gap:.6rem;
-  }
-  .foot .credit a{ color:var(--orange); font-weight:700; }
-  .foot .credit .dot{ width:6px; height:6px; border-radius:50%; background:var(--orange); box-shadow:0 0 8px var(--orange); }
-
-  @keyframes rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce){
-    .hero-copy,.drawing{ animation:none !important; }
-    .draw{ stroke-dashoffset:0 !important; animation:none !important; }
-  }
-</style>
+<meta property="og:title" content="OSTRANE Précision SA : usinage de précision à Delémont">
+<meta property="og:description" content="Tournage et fraisage de précision à Delémont, de 1 à 50’000 pièces. Dessinez votre axe, bague ou buse en ligne : plan coté, masse et ajustements ISO.">
+<meta property="og:image" content="https://industrie.wahl-bi-consulting.ch/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="modulepreload" href="/piece.js">
+<script type="module" src="/app.js"></script>
 </head>
 <body>
-
-<a class="skip" href="#main">Aller au contenu</a>
-
-<header class="site">
-  <div class="wrap nav">
-    <div class="brand">
-      <span class="mark">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-          <path class="ol" d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7L12 2.5Z"/>
-          <path class="ol2" d="M12 7.2 7 10v4l5 2.8 5-2.8v-4L12 7.2Z"/>
-          <circle cx="12" cy="12" r="1.6" fill="#FF6A13"/>
-        </svg>
-        OSTRANE
-      </span>
-      <span class="tag">Précision&nbsp;SA</span>
-    </div>
-    <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#savoir-faire">Savoir-faire</a>
-      <a href="#capacites">Capacités</a>
-      <a href="#qualite">Parc&nbsp;&amp;&nbsp;Qualité</a>
-      <a href="#secteurs">Secteurs</a>
-      <a href="#contact">Contact</a>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<aside class="demo" aria-label="Avertissement">Site de démonstration : entreprise fictive, réalisé par <a href="https://wahl-bi-consulting.ch">Wahl BI Consulting</a></aside>
+<header class="tete">
+  <div class="large">
+    <a class="nom" href="/" aria-label="OSTRANE Précision SA, accueil"><b>OSTRANE</b> Précision SA</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Navigation principale">
+      <a href="#piece">La pièce</a>
+      <a href="#ajustements">Ajustements</a>
+      <a href="#parc">Machines</a>
+      <a href="#controle">Contrôle</a>
+      <a class="bouton" href="#devis">Demander un devis</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Demander un devis
-    </a>
   </div>
 </header>
+<main id="contenu">
 
-<main id="main">
+<section class="accueil" aria-labelledby="titre">
+  <div class="accueil-texte large">
+    <h1 id="titre">Usinage de précision à Delémont</h1>
+    <p>Axes, bagues, buses et corps fraisés, de 1 à 50’000 pièces. Les cotes critiques sont tenues à ±0,002 mm et mesurées à l’atelier.</p>
+  </div>
+  <div class="scene" id="scene" role="group" aria-label="Pièce en volume. Les flèches du clavier la font tourner.">
+    <svg class="secours" viewBox="0 0 900 360" aria-hidden="true"><defs>
+<linearGradient id="m1" x2="0" y2="1"><stop offset="0" stop-color="#6d737b"/><stop offset=".12" stop-color="#eef1f4"/><stop offset=".3" stop-color="#b9bfc6"/><stop offset=".52" stop-color="#5a6068"/><stop offset=".72" stop-color="#a9afb7"/><stop offset=".86" stop-color="#d8dce0"/><stop offset="1" stop-color="#4b5159"/></linearGradient>
+<radialGradient id="m2"><stop offset="0" stop-color="#15181c" stop-opacity=".34"/><stop offset="1" stop-color="#15181c" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="450" cy="318" rx="420" ry="34" fill="url(#m2)"/><g fill="url(#m1)"><path d="M40 118l6-6h174v96H46l-6-6z"/><path d="M220 30l6-6h48l6 6v260l-6 6h-48l-6-6z"/><path d="M280 94h396l6 6v120l-6 6H280z"/><path d="M682 108h170l6 6v92l-6 6H682z"/></g><path d="M826 108v104M832 108v104" stroke="#3a4048" stroke-width="2"/><rect x="380" y="143" width="210" height="34" rx="17" fill="#2b3037"/><rect x="380" y="149" width="210" height="28" rx="14" fill="#7d848c"/></svg>
+    <canvas id="vue" aria-hidden="true"></canvas>
+    <svg id="reperes" class="reperes" aria-hidden="true"></svg>
+    <div class="scene-actions" hidden>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="coupe" aria-pressed="false">Ouvrir la pièce</button>
+      <button type="button" id="recentrer">Recentrer</button>
+    </div>
+  </div>
+  <div class="pupitre">
+    <div class="large">
+      <form class="pupitre-choix" aria-label="Pièce affichée">
+        <fieldset class="choix "><legend>Pièce</legend><label><input type="radio" name="h-forme" value="axe" checked><span>Axe épaulé</span></label><label><input type="radio" name="h-forme" value="bague"><span>Bague</span></label><label><input type="radio" name="h-forme" value="buse"><span>Buse</span></label></fieldset>
+        <fieldset class="choix "><legend>Matière</legend><label><input type="radio" name="h-mat" value="inox" checked><span>Inox 316L</span></label><label><input type="radio" name="h-mat" value="titane"><span>Titane grade 5</span></label><label><input type="radio" name="h-mat" value="laiton"><span>Laiton</span></label><label><input type="radio" name="h-mat" value="alu"><span>Aluminium 6082</span></label></fieldset>
+      </form>
+      <dl class="affichage" aria-live="off">
+        <div><dt>Diamètre maxi</dt><dd data-lu="D">78 mm</dd></div>
+        <div><dt>Volume</dt><dd data-lu="V">189,1 cm³</dd></div>
+        <div><dt>Masse</dt><dd data-lu="M">1,51 kg</dd></div>
+      </dl>
+      <a class="bouton" href="#piece">Modifier les cotes</a>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="savoir-faire" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="zone">A1</span> · Bureau d'études &amp; atelier · Jura suisse</span>
-        <h1 id="hero-title">
-          L'usinage de <span class="accent">précision</span>,
-          <span class="micron">maîtrisé jusqu'à ±0,002&nbsp;mm.</span>
-        </h1>
-        <p class="lede">
-          OSTRANE Précision conçoit et usine des pièces critiques pour l'horlogerie, le
-          médical et l'énergie. De la pièce prototype à la série, chaque cote est
-          contrôlée, tracée et documentée.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Demander un devis</a>
-          <a class="btn btn-ghost" href="#capacites">Voir nos capacités</a>
-        </div>
-
-        <div class="specrail" role="group" aria-label="Capacités techniques clés">
-          <div><div class="k">Usinage</div><div class="v">5 axes <b>simultanés</b></div></div>
-          <div><div class="k">Diamètre pièce</div><div class="v">Ø&nbsp;0,5 – 320&nbsp;mm</div></div>
-          <div><div class="k">Tolérance</div><div class="v"><b>±0,002</b>&nbsp;mm</div></div>
-          <div><div class="k">Séries</div><div class="v">1 – 50&nbsp;000&nbsp;pce</div></div>
-        </div>
+<section class="etabli" id="piece" aria-labelledby="t-piece">
+  <div class="large">
+    <h2 id="t-piece">Dessinez la pièce, le plan suit</h2>
+    <p class="chapeau">Choisissez une forme et réglez ses cotes. Le plan, le volume et la masse se recalculent à chaque geste. Le résultat accompagne la demande de devis.</p>
+    <noscript><p class="note">Cet outil a besoin de JavaScript. Une demande de pièce peut aussi se faire par téléphone au +41 32 000 00 00.</p></noscript>
+    <form class="atelier" id="outil" hidden novalidate>
+      <div class="reglages">
+        <fieldset class="choix "><legend>Forme</legend><label><input type="radio" name="forme" value="axe" checked><span>Axe épaulé</span></label><label><input type="radio" name="forme" value="bague"><span>Bague</span></label><label><input type="radio" name="forme" value="buse"><span>Buse</span></label></fieldset>
+        <div id="cotes"></div>
+        <p class="avis" id="avis" role="status"></p>
+        <fieldset class="choix deux"><legend>Matière</legend><label><input type="radio" name="mat" value="inox" checked><span>Inox 316L</span></label><label><input type="radio" name="mat" value="titane"><span>Titane grade 5</span></label><label><input type="radio" name="mat" value="laiton"><span>Laiton</span></label><label><input type="radio" name="mat" value="alu"><span>Aluminium 6082</span></label></fieldset>
+        <div class="champ court"><label for="qte">Quantité</label><input id="qte" type="number" inputmode="numeric" min="1" max="50000" step="1" value="50" aria-describedby="qte-e"><p class="erreur" id="qte-e"></p></div>
       </div>
+      <div class="feuille">
+        <div class="plan" id="plan"></div>
+        <div class="iso"><canvas id="iso" aria-hidden="true"></canvas></div>
+        <dl class="cartouche">
+          <div><dt>Désignation</dt><dd data-lu="nom"></dd></div>
+          <div><dt>Matière</dt><dd data-lu="mat"></dd></div>
+          <div><dt>Volume</dt><dd data-lu="V"></dd></div>
+          <div><dt>Masse d’une pièce</dt><dd data-lu="M"></dd></div>
+          <div><dt>Masse du lot</dt><dd data-lu="lot"></dd></div>
+          <div><dt>Tolérances générales</dt><dd>ISO 2768-m, cotes en mm</dd></div>
+        </dl>
+      </div>
+    </form>
+  </div>
+</section>
 
-      <!-- Dessin technique : demi-coupe d'une pièce usinée abstraite -->
-      <figure class="drawing" aria-label="Plan technique : demi-coupe d'une bague étagée usinée, avec lignes de cote et tolérances (illustration).">
-        <svg viewBox="0 0 640 520" role="img" xmlns="http://www.w3.org/2000/svg">
-          <title>Demi-coupe technique d'une pièce de précision (illustration)</title>
+<section class="matieres" aria-labelledby="t-mat">
+  <div class="large">
+    <h2 id="t-mat">La même pièce dans quatre matières</h2>
+    <p class="chapeau" id="mat-phrase">À volume égal, la masse varie du simple au triple. Voici ce que pèse un axe épaulé de 190 mm.</p>
+    <ul class="barres" id="barres">
+      <li data-m="inox"><i style="--l:94.3%"></i><h3>Inox 316L</h3><p>7,99 g/cm³. Résiste à la corrosion : vannes, instruments, pièces en contact avec l’eau.</p><strong>1,51 kg</strong></li>
+      <li data-m="titane"><i style="--l:52.3%"></i><h3>Titane grade 5</h3><p>4,43 g/cm³. Léger et très résistant : pièces médicales, aéronautique.</p><strong>838 g</strong></li>
+      <li data-m="laiton"><i style="--l:100%"></i><h3>Laiton CuZn39Pb3</h3><p>8,47 g/cm³. S’usine vite, copeau court : raccords, décolletage en grande série.</p><strong>1,60 kg</strong></li>
+      <li data-m="alu"><i style="--l:31.9%"></i><h3>Aluminium 6082</h3><p>2,70 g/cm³. Boîtiers, supports et ferrures légères.</p><strong>511 g</strong></li>
+    </ul>
+  </div>
+</section>
 
-          <!-- cadre feuille -->
-          <rect x="10" y="10" width="620" height="500" class="ol2" opacity=".45"/>
-          <!-- zones bord -->
-          <line x1="10" y1="40" x2="20" y2="40" class="ol2" opacity=".4"/>
-          <line x1="320" y1="10" x2="320" y2="20" class="ol2" opacity=".4"/>
+<section class="ajust" id="ajustements" aria-labelledby="t-aju">
+  <div class="large">
+    <div class="ajust-tete">
+      <h2 id="t-aju">Combien de jeu entre l’arbre et son logement ?</h2>
+      <p>Pour un alésage H7, les limites ISO 286 donnent les cotes à inscrire sur le plan et le jeu réel au montage. De 3 à 120 mm.</p>
+    </div>
+    <noscript><p class="note">Le calcul a besoin de JavaScript. L’atelier renseigne aussi par téléphone au +41 32 000 00 00.</p></noscript>
+    <form id="iso286" class="ajust-outil" hidden novalidate>
+      <div class="ajust-reg">
+        <div class="champ"><label for="dia">Diamètre nominal, en mm</label>
+          <div class="duo"><input id="dia-c" type="range" min="4" max="120" step="1" value="35" aria-label="Diamètre nominal, curseur"><input id="dia" type="text" inputmode="decimal" value="35" autocomplete="off" aria-describedby="dia-e"></div>
+          <p class="erreur" id="dia-e"></p></div>
+        <fieldset class="choix ligne"><legend>Arbre</legend>
+          <label><input type="radio" name="arbre" value="g6" checked><span><b>g6</b> tourne librement</span></label>
+          <label><input type="radio" name="arbre" value="h6"><span><b>h6</b> coulisse à la main</span></label>
+          <label><input type="radio" name="arbre" value="k6"><span><b>k6</b> se monte au maillet</span></label>
+          <label><input type="radio" name="arbre" value="p6"><span><b>p6</b> se monte à la presse</span></label>
+        </fieldset>
+      </div>
+      <div class="schema" id="schema" role="img" aria-labelledby="aju-dit"></div>
+      <div class="ajust-res" aria-live="polite">
+        <p id="aju-dit" class="dit"></p>
+        <table><caption class="sr">Cotes limites en millimètres</caption>
+          <thead><tr><th scope="col">Cotes limites</th><th scope="col">Mini</th><th scope="col">Maxi</th></tr></thead>
+          <tbody><tr><th scope="row">Alésage H7</th><td id="r-al-i"></td><td id="r-al-s"></td></tr><tr><th scope="row">Arbre <span id="r-ar"></span></th><td id="r-ar-i"></td><td id="r-ar-s"></td></tr></tbody>
+        </table>
+      </div>
+    </form>
+  </div>
+</section>
 
-          <!-- axe -->
-          <line x1="70" y1="300" x2="600" y2="300" class="cl"/>
-          <line x1="305" y1="150" x2="305" y2="450" class="cl" opacity=".35"/>
+<section class="parc" id="parc" aria-labelledby="t-parc">
+  <div class="large">
+    <h2 id="t-parc">Vingt-quatre machines, de la barre à la mesure</h2>
+    <div class="defile" data-defile tabindex="0" role="region" aria-label="Tableau du parc de machines">
+    <table class="t-parc">
+      <thead><tr><th scope="col">Nombre</th><th scope="col">Machine</th><th scope="col">Travaux</th><th scope="col">Capacité</th></tr></thead>
+      <tbody>
+        <tr><td>8</td><th scope="row">Tours à poupée mobile</th><td>Axes, bagues et décolletage en barre</td><td>Barre de Ø 0,5 à 65 mm</td></tr>
+        <tr><td>6</td><th scope="row">Centres d’usinage 5 axes</th><td>Géométries complexes en une seule prise</td><td>Courses 800 × 600 × 550 mm</td></tr>
+        <tr><td>5</td><th scope="row">Centres de fraisage 3 axes</th><td>Blocs, plaques et corps mécaniques</td><td>Rugosité jusqu’à Ra 0,4</td></tr>
+        <tr><td>3</td><th scope="row">Rectifieuses cylindriques</th><td>Portées et cotes serrées</td><td>Pièces jusqu’à Ø 320 mm</td></tr>
+        <tr><td>2</td><th scope="row">Machines à mesurer 3D</th><td>Contrôle du premier article et des séries</td><td>Salle à 20 °C, ± 1 °C</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure class="journee">
+      <svg viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="nuit" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#c3c8cd"/><rect width="3" height="9" fill="#9aa1a8"/></pattern></defs><rect y="0" width="1200" height="96" fill="url(#nuit)"/><rect x="350" width="500" height="96" fill="#15181C"/></svg>
+      <figcaption><span style="--g:29.17%">7 h</span><span style="--g:70.83%">17 h</span><p>De 7 h à 17 h, l’équipe règle, usine et contrôle. Le reste du temps, les séries longues tournent sans opérateur.</p></figcaption>
+    </figure>
+    <p class="secteurs">Les pièces partent vers l’horlogerie, le médical, l’énergie, l’aéronautique, la microtechnique et l’instrumentation. Chaque secteur a ses exigences de propreté et de documents : elles sont chiffrées dès le devis.</p>
+  </div>
+</section>
 
-          <!-- MATIÈRE (demi-coupe supérieure) : bague étagée + alésage -->
-          <path class="fillp" d="M140 200 H200 V240 H460 L470 250 V270 H140 Z"/>
-          <path class="ol draw" d="M140 200 H200 V240 H460 L470 250 V270 H140 V200"/>
-
-          <!-- hachures de coupe 45° -->
-          <g class="ht">
-            <line x1="150" y1="270" x2="180" y2="200"/>
-            <line x1="170" y1="270" x2="200" y2="200"/>
-            <line x1="190" y1="270" x2="200" y2="252"/>
-            <line x1="210" y1="270" x2="250" y2="240"/>
-            <line x1="240" y1="270" x2="280" y2="240"/>
-            <line x1="270" y1="270" x2="310" y2="240"/>
-            <line x1="300" y1="270" x2="340" y2="240"/>
-            <line x1="330" y1="270" x2="370" y2="240"/>
-            <line x1="360" y1="270" x2="400" y2="240"/>
-            <line x1="390" y1="270" x2="430" y2="240"/>
-            <line x1="420" y1="270" x2="460" y2="240"/>
-            <line x1="450" y1="270" x2="466" y2="246"/>
-          </g>
-
-          <!-- vue extérieure (demi inférieure) : silhouette + alésage caché -->
-          <path class="ol2 draw" d="M140 400 H200 V360 H460 L470 350 V300"/>
-          <line x1="140" y1="400" x2="140" y2="300" class="ol2"/>
-          <line x1="140" y1="330" x2="470" y2="330" class="hid"/>
-
-          <!-- chanfrein repère -->
-          <line x1="460" y1="240" x2="470" y2="250" class="ol"/>
-
-          <!-- ===== COTATION (orange) ===== -->
-          <!-- longueur totale -->
-          <line x1="140" y1="160" x2="470" y2="160" class="dm"/>
-          <line x1="140" y1="200" x2="140" y2="152" class="dm" opacity=".6"/>
-          <line x1="470" y1="250" x2="470" y2="152" class="dm" opacity=".6"/>
-          <polygon class="ah" points="140,160 150,156 150,164"/>
-          <polygon class="ah" points="470,160 460,156 460,164"/>
-          <rect x="278" y="146" width="84" height="0" fill="none"/>
-          <text x="288" y="153" class="txw">128,00</text>
-          <text x="360" y="153" class="txo">±0,01</text>
-
-          <!-- longueur bride -->
-          <line x1="140" y1="182" x2="200" y2="182" class="dm"/>
-          <polygon class="ah" points="140,182 150,178 150,186"/>
-          <polygon class="ah" points="200,182 190,178 190,186"/>
-          <text x="150" y="176" class="tx">24,00</text>
-
-          <!-- Ø extérieur bride (leader) -->
-          <line x1="175" y1="205" x2="120" y2="255" class="dm"/>
-          <circle cx="175" cy="205" r="2" class="ah"/>
-          <text x="60" y="250" class="txw">Ø 96</text>
-
-          <!-- Ø alésage (leader) -->
-          <line x1="300" y1="270" x2="300" y2="300" class="dm" opacity=".5"/>
-          <line x1="300" y1="285" x2="360" y2="285" class="dm"/>
-          <text x="366" y="282" class="txw">Ø 48</text>
-          <text x="366" y="296" class="txo">H7</text>
-
-          <!-- chanfrein note -->
-          <line x1="466" y1="245" x2="520" y2="222" class="dm"/>
-          <circle cx="466" cy="245" r="2" class="ah"/>
-          <text x="524" y="219" class="tx">2×45°</text>
-
-          <!-- symbole état de surface Ra -->
-          <g>
-            <path class="dm" d="M320 236 l6 10 6 -22"/>
-            <line x1="332" y1="224" x2="352" y2="224" class="dm"/>
-            <text x="336" y="220" class="txo">Ra 0,8</text>
-          </g>
-
-          <!-- repère de datum -A- -->
-          <line x1="140" y1="360" x2="110" y2="360" class="dm"/>
-          <rect x="86" y="352" width="18" height="16" class="gdt"/>
-          <text x="90" y="364" class="txo">A</text>
-
-          <!-- cadre de tolérance GD&T : cylindricité 0,005 A -->
-          <g transform="translate(452,400)">
-            <rect x="0" y="0" width="118" height="22" class="gdt"/>
-            <line x1="30" y1="0" x2="30" y2="22" class="gdt"/>
-            <line x1="90" y1="0" x2="90" y2="22" class="gdt"/>
-            <!-- symbole cylindricité -->
-            <circle cx="15" cy="11" r="6.5" class="gdt"/>
-            <line x1="9" y1="4" x2="21" y2="18" class="gdt"/>
-            <text x="40" y="15" class="txw">0,005</text>
-            <text x="99" y="15" class="txo">A</text>
-          </g>
-
-          <!-- cartouche -->
-          <g transform="translate(360,458)">
-            <rect x="0" y="0" width="270" height="46" class="ol2"/>
-            <line x1="0" y1="23" x2="270" y2="23" class="ol2"/>
-            <line x1="170" y1="0" x2="170" y2="46" class="ol2"/>
-            <text x="8" y="15" class="tx">OSTRANE PRÉCISION SA</text>
-            <text x="8" y="38" class="tx">PIÈCE DE DÉMONSTRATION</text>
-            <text x="178" y="15" class="tx">ÉCH 1:1</text>
-            <text x="178" y="38" class="txo">ISO 2768-mK</text>
-          </g>
+<section class="controle" id="controle" aria-labelledby="t-con">
+  <div class="large">
+    <div class="controle-texte">
+      <h2 id="t-con">Chaque lot part avec ses mesures</h2>
+      <p>Le premier article est mesuré avant de lancer la série. Ensuite, les cotes critiques sont relevées à intervalle fixe et reportées sur une carte de suivi.</p>
+      <p>Le numéro de lot relie la pièce livrée à la barre dont elle est issue. Le dossier de contrôle est archivé dix ans sur demande.</p>
+    </div>
+    <div class="rapport">
+      <div class="rapport-tete"><p><b>Rapport de mesure</b>, extrait d’exemple</p><p>Axe épaulé, inox 316L</p><p>Pièce 3 sur 5</p></div>
+      <div class="defile" data-defile tabindex="0" role="region" aria-label="Rapport de mesure">
+      <table>
+        <thead><tr><th scope="col">Caractéristique</th><th scope="col">Nominal</th><th scope="col">Tolérance</th><th scope="col">Mesuré</th><th scope="col">Place dans la tolérance</th></tr></thead>
+        <tbody><tr><th scope="row">Diamètre de la portée</th><td>35 g6</td><td>−0,009<br>−0,025</td><td>34,981</td><td><span class="jauge" style="--p:37.5%"></span></td></tr><tr><th scope="row">Diamètre du bout d’arbre</th><td>28 h6</td><td>0<br>−0,013</td><td>27,994</td><td><span class="jauge" style="--p:53.8%"></span></td></tr><tr><th scope="row">Diamètre du collet</th><td>78</td><td>± 0,1</td><td>78,02</td><td><span class="jauge" style="--p:60%"></span></td></tr><tr><th scope="row">Longueur totale</th><td>190</td><td>± 0,1</td><td>189,97</td><td><span class="jauge" style="--p:35%"></span></td></tr><tr><th scope="row">Épaisseur du collet</th><td>14</td><td>± 0,05</td><td>14,012</td><td><span class="jauge" style="--p:62%"></span></td></tr><tr><th scope="row">Battement du collet</th><td>–</td><td>0,02 maxi</td><td>0,007</td><td><span class="jauge" style="--p:35%"></span></td></tr><tr><th scope="row">Rugosité de la portée</th><td>–</td><td>Ra 0,8 maxi</td><td>Ra 0,41</td><td><span class="jauge" style="--p:51.3%"></span></td></tr></tbody>
+      </table></div>
+      <figure class="rond">
+        <svg viewBox="-20 -20 280 280" role="img" aria-label="Tracé de circularité de la portée : écart de 2,1 microns pour 4 admis">
+          <g fill="none" stroke="#c9ced3"><circle cx="120" cy="120" r="22"/><circle cx="120" cy="120" r="66"/><circle cx="120" cy="120" r="88"/><circle cx="120" cy="120" r="110"/><path d="M-16 120H256M120-16V256"/></g>
+          <path d="M120-12a132 132 0 1 0 .01 0ZM120 76a44 44 0 1 1-.01 0Z" fill="#15181C" fill-opacity=".07" fill-rule="evenodd"/>
+          <g fill="none" stroke="#15181C" stroke-width="1.4"><circle cx="120" cy="120" r="132"/><circle cx="120" cy="120" r="44"/></g>
+          <path d="M225.2 120.0L220.6 124.4L215.9 128.4L212.9 132.2L211.5 136.1L209.8 139.9L206.4 143.1L202.2 145.9L199.0 148.7L196.9 151.8L194.6 154.8L191.5 157.2L188.5 159.5L186.4 162.3L184.7 165.3L182.0 167.6L178.1 168.8L174.4 169.8L172.3 172.3L171.9 176.6L171.5 181.4L170.4 185.6L168.7 189.5L166.9 193.7L164.7 197.5L161.5 199.7L157.3 199.9L153.1 199.8L149.6 201.2L146.4 203.8L142.9 205.6L139.0 205.7L135.0 205.1L131.2 205.3L127.5 206.1L123.8 206.2L120.0 205.1L116.3 204.2L112.6 204.4L108.9 204.6L105.4 202.9L102.5 199.1L99.8 195.2L96.9 193.3L93.4 193.2L89.6 193.5L85.8 193.4L81.7 193.6L77.0 194.6L72.2 195.1L68.4 193.7L65.8 190.6L63.4 187.5L59.9 185.6L55.7 184.3L52.0 182.3L49.4 179.2L47.1 175.9L44.0 173.2L40.6 170.6L38.0 167.3L36.1 163.7L33.7 160.3L30.0 157.3L26.3 154.1L24.9 150.0L25.8 145.2L27.2 140.6L27.3 136.3L26.3 132.3L25.2 128.3L24.1 124.2L22.0 120.0L18.6 115.6L15.6 110.9L14.9 106.2L16.3 101.7L17.8 97.3L18.1 92.7L18.0 87.9L19.4 83.4L22.2 79.5L25.2 75.8L27.7 71.9L30.4 68.3L34.3 65.4L38.9 63.2L42.6 60.6L45.2 57.2L48.0 54.1L52.7 52.7L59.0 53.4L65.3 54.9L70.9 56.0L76.0 57.1L80.9 58.7L85.4 60.1L88.8 60.1L91.2 58.3L93.6 56.4L96.7 56.0L100.1 57.0L103.2 57.3L105.8 56.0L108.4 54.0L111.2 53.0L114.1 52.7L117.0 51.7L120.0 49.7L123.1 48.0L126.3 47.5L129.6 47.1L133.2 45.1L137.5 41.0L142.2 37.1L146.7 35.4L150.6 35.8L154.4 36.8L158.3 37.8L162.0 39.4L165.0 42.0L168.0 44.6L172.0 45.7L177.2 45.5L182.4 45.7L186.4 47.5L189.6 50.4L193.1 53.0L197.6 54.9L202.0 57.1L205.4 60.2L208.1 63.9L211.2 67.4L214.6 70.7L217.1 74.7L217.8 79.5L218.1 84.3L220.1 88.5L223.8 92.2L227.6 96.2L229.4 100.7L229.5 105.6L229.0 110.5L227.9 115.3Z" fill="none" stroke="#D24600" stroke-width="2.4" stroke-linejoin="round"/>
         </svg>
+        <figcaption>Circularité de la portée, très agrandie. Écart relevé : 2,1 µm. Tolérance : 4 µm, entre les deux cercles noirs.</figcaption>
       </figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ CAPACITÉS ============ -->
-  <section id="capacites" aria-labelledby="cap-title">
-    <div class="wrap">
-      <div class="dimdiv" aria-hidden="true"><span class="seg"></span><span class="lbl">B2 — Capacités</span><span class="seg"></span></div>
-      <div class="sec-head">
-        <span class="eyebrow"><span class="zone">02</span> · Ce que nous usinons</span>
-        <h2 id="cap-title">Quatre métiers, un même atelier intégré</h2>
-        <p>De la prise de commande au contrôle final, la chaîne reste sous notre toit&nbsp;:
-           délais courts et traçabilité continue.</p>
-      </div>
-
-      <div class="cap-grid">
-        <!-- CNC 5 axes -->
-        <article class="cap">
-          <div class="ref">REF. 01</div>
-          <div class="icn"><svg viewBox="0 0 48 48" aria-hidden="true">
-            <path class="capstroke" d="M8 30 L24 22 L40 30 L24 38 Z"/>
-            <path class="capstroke" d="M8 30 V34 L24 42 L40 34 V30"/>
-            <line class="capaccent" x1="24" y1="22" x2="24" y2="6"/>
-            <path class="capaccent" d="M24 6 L20 12 M24 6 L28 12"/>
-            <path class="capstroke" d="M14 15 A12 12 0 0 1 34 15" opacity=".7"/>
-            <circle class="capdot" cx="24" cy="30" r="2"/>
-          </svg></div>
-          <h3>Usinage CNC 5 axes</h3>
-          <p>Centres à 5 axes continus pour les géométries complexes en une seule prise, sans reprise.</p>
-          <div class="spec">Course XYZ <b>800×600×550</b>&nbsp;mm</div>
-        </article>
-
-        <!-- Tournage -->
-        <article class="cap">
-          <div class="ref">REF. 02</div>
-          <div class="icn"><svg viewBox="0 0 48 48" aria-hidden="true">
-            <circle class="capstroke" cx="15" cy="24" r="9"/>
-            <path class="capstroke" d="M15 15 L15 18 M8 24 L11 24 M15 33 L15 30 M22 24 L19 24"/>
-            <line class="capstroke" x1="24" y1="24" x2="42" y2="24"/>
-            <line class="capstroke" x1="24" y1="20" x2="42" y2="20"/>
-            <line class="capstroke" x1="24" y1="28" x2="42" y2="28"/>
-            <path class="capaccent" d="M40 33 L44 29 L40 34"/>
-            <line class="capaccent" x1="40" y1="34" x2="40" y2="28"/>
-            <circle class="capdot" cx="15" cy="24" r="2"/>
-          </svg></div>
-          <h3>Tournage</h3>
-          <p>Tours à poupée mobile et multibroches pour barres et pièces de révolution, du micro au moyen.</p>
-          <div class="spec">Ø barre <b>0,5 – 65</b>&nbsp;mm</div>
-        </article>
-
-        <!-- Fraisage -->
-        <article class="cap">
-          <div class="ref">REF. 03</div>
-          <div class="icn"><svg viewBox="0 0 48 48" aria-hidden="true">
-            <rect class="capaccent" x="20" y="6" width="8" height="18" rx="1"/>
-            <path class="capaccent" d="M20 12 L28 15 M20 16 L28 19 M20 20 L28 23"/>
-            <path class="capstroke" d="M8 34 H40 V40 H8 Z"/>
-            <path class="capstroke" d="M18 34 L18 30 A6 6 0 0 1 30 30 L30 34" opacity=".8"/>
-            <circle class="capdot" cx="24" cy="28" r="2"/>
-          </svg></div>
-          <h3>Fraisage</h3>
-          <p>Fraisage 3 et 5 axes de blocs, plaques et corps mécaniques, alliages tendres à durs.</p>
-          <div class="spec">Rugosité jusqu'à <b>Ra&nbsp;0,4</b></div>
-        </article>
-
-        <!-- Contrôle qualité -->
-        <article class="cap">
-          <div class="ref">REF. 04</div>
-          <div class="icn"><svg viewBox="0 0 48 48" aria-hidden="true">
-            <path class="capstroke" d="M10 40 H30 V32 H22 V26 H30"/>
-            <line class="capaccent" x1="36" y1="8" x2="30" y2="26"/>
-            <circle class="capaccent" cx="29" cy="29" r="3"/>
-            <path class="capstroke" d="M10 20 H18" />
-            <path class="capstroke" d="M10 20 L13 18 M10 20 L13 22" />
-            <text x="8" y="16" fill="#82B4D8" font-family="ui-monospace,monospace" font-size="7">µm</text>
-          </svg></div>
-          <h3>Contrôle qualité</h3>
-          <p>Métrologie tridimensionnelle (MMT), contrôle premier article et rapport dimensionnel complet.</p>
-          <div class="spec">Salle métro. <b>20±1&nbsp;°C</b></div>
-        </article>
-      </div>
+<section class="devis" id="devis" aria-labelledby="t-dev">
+  <div class="large">
+    <div class="devis-gauche">
+      <h2 id="t-dev">Demander un devis</h2>
+      <p>Une tolérance élargie ou une reprise évitée suffit souvent à baisser le prix. Le bureau d’études le signale avant de chiffrer.</p>
+      <div class="jointe" id="jointe" hidden><p><b>Pièce jointe à la demande</b></p><div id="mini"></div><p id="jointe-txt"></p><a href="#piece">Changer la pièce</a></div>
+      <p class="tel">Par téléphone, du lundi au vendredi de 7 h à 17 h : <b>+41 32 000 00 00</b></p>
     </div>
-  </section>
-
-  <!-- ============ PARC & QUALITÉ ============ -->
-  <section id="qualite" aria-labelledby="pq-title">
-    <div class="wrap">
-      <div class="dimdiv" aria-hidden="true"><span class="seg"></span><span class="lbl">C3 — Parc &amp; Normes</span><span class="seg"></span></div>
-      <div class="sec-head">
-        <span class="eyebrow"><span class="zone">03</span> · Moyens &amp; démarche</span>
-        <h2 id="pq-title">Un parc entretenu, une qualité documentée</h2>
-        <p>Les moyens de production et de mesure sont dimensionnés pour tenir des cotes serrées,
-           série après série, et pour le prouver.</p>
-      </div>
-
-      <div class="pq">
-        <div class="pq-col">
-          <h3><span class="num">C3.1</span> Parc machines</h3>
-          <ul class="pq-list">
-            <li><span class="tick">▪</span><span class="name">Centres d'usinage 5 axes<small>Géométries complexes, une seule prise</small></span><span class="val">×6</span></li>
-            <li><span class="tick">▪</span><span class="name">Tours à poupée mobile<small>Décolletage de précision</small></span><span class="val">×8</span></li>
-            <li><span class="tick">▪</span><span class="name">Centres de fraisage 3 axes<small>Blocs &amp; plaques</small></span><span class="val">×5</span></li>
-            <li><span class="tick">▪</span><span class="name">Rectifieuses cylindriques<small>Finition &amp; tolérances fines</small></span><span class="val">×3</span></li>
-            <li><span class="tick">▪</span><span class="name">Machines à mesurer 3D (MMT)<small>Salle climatisée</small></span><span class="val">×2</span></li>
-          </ul>
-        </div>
-
-        <div class="pq-col">
-          <h3><span class="num">C3.2</span> Démarche qualité</h3>
-          <ul class="pq-list">
-            <li><span class="tick">▪</span><span class="name">Traçabilité matière &amp; lot<small>Du brut à la pièce livrée</small></span><span class="val">100&nbsp;%</span></li>
-            <li><span class="tick">▪</span><span class="name">Contrôle premier article<small>Validation avant lancement série</small></span><span class="val">FAI</span></li>
-            <li><span class="tick">▪</span><span class="name">Métrologie tridimensionnelle<small>Rapport dimensionnel signé</small></span><span class="val">MMT</span></li>
-            <li><span class="tick">▪</span><span class="name">Contrôle statistique en cours<small>Cartes de suivi par cote critique</small></span><span class="val">SPC</span></li>
-            <li><span class="tick">▪</span><span class="name">Archivage des dossiers de contrôle<small>Sur demande client</small></span><span class="val">10&nbsp;ans</span></li>
-          </ul>
-          <p class="pq-note">
-            Notre organisation s'appuie sur les principes de l'industrie de
-            précision (traçabilité, métrologie, revue de premier article). Les
-            référentiels sectoriels sont cités à titre générique et illustratif&nbsp;: ce site de
-            démonstration ne présente aucune certification réelle.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CHIFFRES ILLUSTRATIFS ============ -->
-  <section aria-labelledby="stat-title" style="padding-block:clamp(2rem,4vw,3rem);">
-    <div class="wrap">
-      <h2 id="stat-title" class="eyebrow" style="margin-bottom:1.2rem;"><span class="zone">04</span> · Repères atelier <span style="color:var(--muted-dim);letter-spacing:.04em;">(données illustratives)</span></h2>
-      <div class="stats">
-        <div class="stat"><div class="big">±0,002<span> mm</span></div><div class="cap2">Tolérance atteignable sur cote critique</div></div>
-        <div class="stat"><div class="big">5<span>&nbsp;axes</span></div><div class="cap2">Usinage simultané en une prise</div></div>
-        <div class="stat"><div class="big">24<span>/24</span></div><div class="cap2">Production en équipes &amp; nuit sans opérateur</div></div>
-        <div class="stat"><div class="big">50<span>k</span></div><div class="cap2">Pièces par série en petite &amp; moyenne cadence</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SECTEURS ============ -->
-  <section id="secteurs" aria-labelledby="sec-title">
-    <div class="wrap">
-      <div class="dimdiv" aria-hidden="true"><span class="seg"></span><span class="lbl">D4 — Secteurs servis</span><span class="seg"></span></div>
-      <div class="sec-head">
-        <span class="eyebrow"><span class="zone">05</span> · Marchés</span>
-        <h2 id="sec-title">Des industries où l'erreur n'a pas sa place</h2>
-        <p>Chaque secteur impose ses exigences de matière, de propreté et de documentation.
-           Nous les intégrons dès le devis.</p>
-      </div>
-
-      <div class="sect-grid">
-        <article class="sect">
-          <div class="icn"><svg viewBox="0 0 40 40" aria-hidden="true">
-            <line class="sictx" x1="8" y1="10" x2="30" y2="32"/>
-            <path class="sicac" d="M28 6 L34 12 L30 16 L24 10 Z"/>
-            <path class="sictx" d="M10 20 l3 3 M14 16 l3 3 M18 12 l3 3"/>
-          </svg></div>
-          <h3>Médical</h3>
-          <p>Implants, instruments et composants en titane et inox implantable, surfaces contrôlées.</p>
-        </article>
-
-        <article class="sect">
-          <div class="icn"><svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle class="sictx" cx="20" cy="20" r="13"/>
-            <circle class="sicac" cx="20" cy="20" r="3"/>
-            <circle class="sicdot" cx="20" cy="9" r="1.4"/>
-            <circle class="sicdot" cx="30" cy="24" r="1.4"/>
-            <circle class="sicdot" cx="11" cy="26" r="1.4"/>
-            <path class="sictx" d="M12 14 L28 26" opacity=".55"/>
-          </svg></div>
-          <h3>Horlogerie</h3>
-          <p>Platines, ponts et pièces de mouvement microtechniques, finitions et perçages fins.</p>
-        </article>
-
-        <article class="sect">
-          <div class="icn"><svg viewBox="0 0 40 40" aria-hidden="true">
-            <path class="sictx" d="M20 6 C26 12 26 20 20 22 C14 20 14 12 20 6 Z"/>
-            <path class="sicac" d="M20 22 L20 34"/>
-            <path class="sictx" d="M14 34 H26"/>
-            <path class="sictx" d="M20 12 L20 20" opacity=".6"/>
-          </svg></div>
-          <h3>Énergie</h3>
-          <p>Composants de turbines, vannes et étanchéités pour environnements haute pression.</p>
-        </article>
-
-        <article class="sect">
-          <div class="icn"><svg viewBox="0 0 40 40" aria-hidden="true">
-            <path class="sictx" d="M8 8 V32 H20"/>
-            <path class="sicac" d="M8 8 H24 L32 16 V20"/>
-            <circle class="sictx" cx="14" cy="26" r="2.5"/>
-            <circle class="sictx" cx="27" cy="16" r="2.5"/>
-          </svg></div>
-          <h3>Aéronautique</h3>
-          <p>Ferrures et pièces structurelles allégées, alliages exigeants et dossiers de contrôle.</p>
-        </article>
-
-        <article class="sect">
-          <div class="icn"><svg viewBox="0 0 40 40" aria-hidden="true">
-            <rect class="sictx" x="9" y="16" width="14" height="10" rx="1"/>
-            <line class="sicac" x1="11" y1="26" x2="11" y2="31"/>
-            <line class="sicac" x1="16" y1="26" x2="16" y2="31"/>
-            <line class="sicac" x1="21" y1="26" x2="21" y2="31"/>
-            <circle class="sictx" cx="29" cy="13" r="6"/>
-            <line class="sictx" x1="33" y1="17" x2="37" y2="21"/>
-          </svg></div>
-          <h3>Microtechnique</h3>
-          <p>Microcomposants, connectique et pièces submillimétriques sous binoculaire.</p>
-        </article>
-
-        <article class="sect">
-          <div class="icn"><svg viewBox="0 0 40 40" aria-hidden="true">
-            <path class="sictx" d="M10 12 H30 V24 L24 30 H10 Z"/>
-            <line class="sicac" x1="30" y1="16" x2="35" y2="16"/>
-            <line class="sicac" x1="30" y1="20" x2="35" y2="20"/>
-            <circle class="sicdot" cx="16" cy="18" r="1.5"/>
-            <circle class="sicdot" cx="22" cy="18" r="1.5"/>
-            <path class="sictx" d="M14 24 H24" opacity=".6"/>
-          </svg></div>
-          <h3>Instrumentation</h3>
-          <p>Boîtiers, supports optiques et pièces de mesure aux planéités serrées.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TÉMOIGNAGES ============ -->
-  <section aria-labelledby="tem-title">
-    <div class="wrap">
-      <div class="dimdiv" aria-hidden="true"><span class="seg"></span><span class="lbl">E5 — Retours clients</span><span class="seg"></span></div>
-      <div class="sec-head">
-        <span class="eyebrow"><span class="zone">06</span> · Ils nous confient leurs cotes</span>
-        <h2 id="tem-title">La régularité, avant tout</h2>
-        <p>Témoignages illustratifs présentés à des fins de démonstration.</p>
-      </div>
-
-      <div class="quotes">
-        <figure class="quote">
-          <blockquote><p>Des séries répétables au micron et des rapports de contrôle qui tiennent la route. On ne revérifie plus tout à la réception.</p></blockquote>
-          <figcaption class="who"><div class="n">Camille R.</div><div class="r">Resp. achats · groupe horloger</div></figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote><p>Réactifs sur les prototypes titane, rigoureux sur la traçabilité. Un partenaire fiable pour nos pièces médicales.</p></blockquote>
-          <figcaption class="who"><div class="n">Julien M.</div><div class="r">Ingénieur produit · dispositifs médicaux</div></figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote><p>Délais tenus même sur les urgences, et un vrai dialogue technique dès le devis. Ça change tout en production.</p></blockquote>
-          <figcaption class="who"><div class="n">Sophie B.</div><div class="r">Cheffe d'atelier · équipementier énergie</div></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT / DEVIS ============ -->
-  <section id="contact" aria-labelledby="ct-title">
-    <div class="wrap">
-      <div class="dimdiv" aria-hidden="true"><span class="seg"></span><span class="lbl">F6 — Devis</span><span class="seg"></span></div>
-      <div class="sec-head">
-        <span class="eyebrow"><span class="zone">07</span> · Parlons de votre pièce</span>
-        <h2 id="ct-title">Demander un devis</h2>
-        <p>Décrivez votre besoin (matière, tolérances, quantités). Nous revenons vers vous avec une
-           analyse de faisabilité et un prix.</p>
-      </div>
-
-      <div class="contact">
-        <div class="contact-info">
-          <div class="block">
-            <div class="k">Atelier &amp; bureau</div>
-            <address class="v">
-              OSTRANE Précision SA<br>
-              Rue du Micron 12<br>
-              2800 Delémont · Suisse <small>(fictif)</small>
-            </address>
-          </div>
-          <div class="block">
-            <div class="k">Téléphone</div>
-            <div class="v">+41 32 000 00 00 <small>(fictif)</small></div>
-          </div>
-          <div class="block">
-            <div class="k">Courriel</div>
-            <div class="v"><a href="mailto:contact@ostrane-precision.example">contact@ostrane-precision.example</a> <small>(fictif)</small></div>
-          </div>
-          <div class="block">
-            <div class="k">Horaires atelier</div>
-            <div class="v">Lun–Ven · 7&nbsp;h – 17&nbsp;h<br><small>Production nocturne automatisée</small></div>
-          </div>
-        </div>
-
-        <form class="devis" aria-labelledby="ct-title"
-              onsubmit="event.preventDefault(); document.getElementById('form-sent').hidden=false; this.reset();">
-          <div class="fgrid">
-            <div class="field">
-              <label for="f-soc">Société</label>
-              <input id="f-soc" name="societe" type="text" autocomplete="organization" placeholder="Votre entreprise">
-            </div>
-            <div class="field">
-              <label for="f-nom">Nom &amp; prénom <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-nom" name="nom" type="text" autocomplete="name" required placeholder="Nom du contact">
-            </div>
-            <div class="field">
-              <label for="f-mail">Courriel <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-mail" name="email" type="email" autocomplete="email" required placeholder="prenom@societe.ch">
-            </div>
-            <div class="field">
-              <label for="f-tel">Téléphone</label>
-              <input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="+41 …">
-            </div>
-            <div class="field">
-              <label for="f-type">Type de pièce</label>
-              <select id="f-type" name="type">
-                <option value="">Sélectionner…</option>
-                <option>Pièce tournée / décolletée</option>
-                <option>Pièce fraisée / bloc</option>
-                <option>Pièce 5 axes complexe</option>
-                <option>Prototype unitaire</option>
-                <option>Autre / à définir</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-qte">Quantité estimée</label>
-              <input id="f-qte" name="quantite" type="text" inputmode="numeric" placeholder="ex. 250 pièces">
-            </div>
-            <div class="field">
-              <label for="f-tol">Tolérance visée</label>
-              <input id="f-tol" name="tolerance" type="text" placeholder="ex. ±0,01 mm">
-            </div>
-            <div class="field">
-              <label for="f-mat">Matière</label>
-              <input id="f-mat" name="matiere" type="text" placeholder="ex. inox 316L, titane, laiton">
-            </div>
-            <div class="field full">
-              <label for="f-msg">Votre besoin</label>
-              <textarea id="f-msg" name="message" placeholder="Décrivez la pièce, la fonction, les exigences de contrôle… (le plan pourra être transmis ultérieurement)"></textarea>
-            </div>
-          </div>
-
-          <div class="form-foot">
-            <button class="btn btn-primary" type="submit">Envoyer la demande</button>
-            <p class="form-note">Formulaire de démonstration non fonctionnel&nbsp;: aucune donnée n'est transmise.</p>
-          </div>
-          <p id="form-sent" role="status" hidden>✓ Demande enregistrée (démonstration). Dans un site réel, votre message serait transmis au bureau d'études.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DISCLAIMER ============ -->
-  <aside class="disclaimer" aria-label="Avertissement">
-    <div class="wrap">
-      <span class="badge">DÉMONSTRATION</span>
-      <p>Site de démonstration fictif réalisé par Wahl BI Consulting. Il ne correspond à aucune entreprise réelle. Coordonnées, chiffres, référentiels et témoignages sont illustratifs.</p>
-    </div>
-  </aside>
-
-  <!-- ============ MENTIONS LÉGALES ============ -->
-  <section class="legal" id="mentions" aria-labelledby="ml-title">
-    <div class="wrap">
-      <h2 id="ml-title" class="eyebrow" style="margin-bottom:1.6rem;"><span class="zone">08</span> · Mentions légales</h2>
-      <div class="legal-grid">
-        <div>
-          <h3>Éditeur (fictif)</h3>
-          <p>
-            <strong>OSTRANE Précision SA</strong><br>
-            Raison sociale fictive à but de démonstration.<br>
-            Rue du Micron 12<br>
-            2800 Delémont, Suisse<br>
-            IDE&nbsp;: CHE-000.000.000 (fictif)
-          </p>
-        </div>
-        <div>
-          <h3>Contact (fictif)</h3>
-          <p>
-            Tél.&nbsp;: +41 32 000 00 00<br>
-            Courriel&nbsp;: contact@ostrane-precision.example<br>
-            Directeur de la publication&nbsp;: le représentant légal (fictif).
-          </p>
-        </div>
-        <div>
-          <h3>Hébergement</h3>
-          <p>
-            Hébergement statique, sans base de données.<br>
-            Aucune donnée personnelle réelle n'est collectée sur cette page&nbsp;: le formulaire
-            est inactif.<br>
-            Contenus, marques et illustrations&nbsp;: fictifs.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+    <form id="f-devis" class="formulaire" novalidate>
+      <div class="champ"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" autocomplete="name" required aria-describedby="f-nom-e"><p class="erreur" id="f-nom-e"></p></div>
+      <div class="champ"><label for="f-soc">Société <small>(facultatif)</small></label><input id="f-soc" name="societe" autocomplete="organization"></div>
+      <div class="champ"><label for="f-mail">Courriel</label><input id="f-mail" name="courriel" type="email" autocomplete="email" required aria-describedby="f-mail-e"><p class="erreur" id="f-mail-e"></p></div>
+      <div class="champ"><label for="f-tel">Téléphone <small>(facultatif)</small></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-tel-e"><p class="erreur" id="f-tel-e"></p></div>
+      <div class="champ"><label for="f-tol">Tolérance la plus serrée</label><select id="f-tol" name="tolerance"><option>Tolérances générales ISO 2768-m</option><option>± 0,05 mm</option><option>± 0,01 mm</option><option>± 0,002 mm</option><option>À définir ensemble</option></select></div>
+      <div class="champ"><label for="f-sem">Livraison souhaitée</label><select id="f-sem" name="semaine"><option>À convenir</option></select></div>
+      <div class="champ entier"><label for="f-msg">Fonction de la pièce, traitement, documents attendus <small>(facultatif)</small></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+      <label class="case entier"><input type="checkbox" id="f-piece" checked><span>Joindre la pièce dessinée plus haut</span></label>
+      <div class="entier envoi"><button class="bouton" type="submit">Voir le récapitulatif</button><p>Démonstration : rien n’est envoyé.</p></div>
+    </form>
+    <div class="recap" id="recap" tabindex="-1" hidden></div>
+  </div>
+</section>
 </main>
-
-<footer class="site">
-  <div class="wrap foot">
-    <div class="cr">© 2026 <strong>OSTRANE Précision SA</strong> (fictif) · Tous droits réservés · <a href="#mentions">Mentions légales</a></div>
-    <div class="credit">
-      <span class="dot" aria-hidden="true"></span>
-      Démonstration réalisée par
-      <a href="https://wahl-bi-consulting.ch" target="_blank" rel="noopener noreferrer">Wahl BI Consulting</a>
-    </div>
+<footer class="pied">
+  <div class="large">
+    <p class="pied-nom"><b>OSTRANE</b> Précision SA</p>
+    <address>Rue du Micron 12<br>2800 Delémont<br>+41 32 000 00 00<br>contact@ostrane-precision.example</address>
+    <p>Atelier ouvert du lundi au vendredi, de 7 h à 17 h.<br>La nuit, les machines continuent sans opérateur.</p>
+    <p>Site de démonstration : entreprise, coordonnées et chiffres fictifs. Réalisé par <a href="https://wahl-bi-consulting.ch">Wahl BI Consulting</a>. <a href="/mentions-legales.html">Mentions légales</a></p>
   </div>
 </footer>
 </body>
