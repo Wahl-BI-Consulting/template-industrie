@@ -204,11 +204,18 @@ $("#reporter").addEventListener("click", () => {
 $("#iso286").hidden = false; $("#iso286").addEventListener("input", calculer); $("#iso286").addEventListener("submit", (e) => e.preventDefault());
 
 /* ---------- Demande de devis ---------- */
+// Jours fériés du canton du Jura : dates fixes, puis Vendredi saint, lundi de Pâques, Ascension, lundi de Pentecôte et Fête-Dieu
+function chome(d) {
+  const n = d.getFullYear(), a = n % 19, b = Math.floor(n / 100), c = n % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, w = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, q = h + w - 7 * Math.floor((a + 11 * h + 22 * w) / 451) + 114;
+  const jour = Math.round((Date.UTC(n, d.getMonth(), d.getDate()) - Date.UTC(n, Math.floor(q / 31) - 1, (q % 31) + 1)) / 864e5);
+  return ["1.1", "2.1", "1.5", "23.6", "1.8", "15.8", "1.11", "25.12"].includes(`${d.getDate()}.${d.getMonth() + 1}`) || [-2, 1, 39, 50, 60].includes(jour);
+}
 // Livraison : lundis à venir, une fois passé le délai de la quantité choisie
 function livraisons() {
-  const s = $("#f-sem"), choix = s.value, [max, sem] = delai(etat.qte), l = new Date(), f = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric" }), jour = () => f.format(l).replace(/^1 /, "1er ");
+  const s = $("#f-sem"), choix = s.value, [max, sem] = delai(etat.qte), l = new Date(), f = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric" }), jour = (d = l) => f.format(d).replace(/^1 /, "1er ");
   l.setHours(12, 0, 0, 0); l.setDate(l.getDate() + 7 * sem); l.setDate(l.getDate() + ((8 - l.getDay()) % 7)); s.length = 1;
-  $("#delai-dit").textContent = `Pour ${infos.qte} commandée${etat.qte > 1 ? "s" : ""} aujourd’hui, livraison dès le ${jour()}.`;
+  const premier = new Date(l); while (chome(premier)) premier.setDate(premier.getDate() + 1);
+  $("#delai-dit").textContent = `Pour ${infos.qte} commandée${etat.qte > 1 ? "s" : ""} aujourd’hui, livraison dès le ${jour(premier)}.`;
   for (let i = 0; i < 8; i++) { s.add(new Option("Semaine du " + jour())); l.setDate(l.getDate() + 7); }
   if ([...s.options].some((o) => o.value === choix)) s.value = choix;
   for (const t of $$("#delais tbody tr")) t.classList.toggle("actif", +t.dataset.max === max);
