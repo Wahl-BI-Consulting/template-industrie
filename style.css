@@ -338,7 +338,7 @@ input:not([type="range"], [type="radio"], [type="checkbox"]), select, textarea {
 /* Texte agrandi sur un petit écran */
 @media (max-width: 19em) { .delais { font-size: .75rem; } .delais :is(th, td), .delais thead th { white-space: normal; font-size: inherit; } .delais thead th { hyphens: auto; } .delais td:nth-child(2) { min-width: 40px; } }
 /* Contrastes forcés : le choix en cours reprend la couleur de sélection du système */
-@media (forced-colors: active) { :is(.choix, .ligne) input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+@media (forced-colors: active) { :is(.choix, .ligne) input:checked + span { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 /* Papier : le plan seul, une feuille A4 en travers, à l'échelle */
 @media print {
