@@ -38,6 +38,7 @@ const classe = () => etat.ajust[etat.forme], reference = () => [etat.forme, ...F
 const DELAIS = [[10, 3], [500, 4], [5000, 6], [50000, 8]], delai = (q) => DELAIS.find((l) => q <= l[0]);
 
 /* ---------- Affichage de la pièce ---------- */
+const datePlan = () => new Date().toLocaleDateString("fr-CH", { day: "2-digit", month: "2-digit", year: "numeric" });
 const plan = $("#plan"), avis = $("#avis"), outil = $("#outil"), cotesBox = $("#cotes"); let P, infos, vif = "", hero = null, iso = null, prete = false;
 function reglages() {
   const k = etat.k[etat.forme], [titre, , classes] = FORMES[etat.forme].ajust;
@@ -47,7 +48,7 @@ function reglages() {
 function maj() {
   const k = etat.k[etat.forme], m = MATIERES[etat.mat]; P = piece(etat.forme, k);
   const V = volume(P), g = (V / 1000) * m.rho, lu = { D: nb(Math.round(P.Rmax * 2)) + " mm", V: cm3(V), M: masse(g), lot: masse(g * etat.qte), delai: delai(etat.qte)[1] + " semaines" };
-  infos = { mat: m.nom, masse: masse(g), lot: masse(g * etat.qte), qte: `${nb(etat.qte)} pièce${etat.qte > 1 ? "s" : ""}`, ref: [etat.forme.toUpperCase(), ...reference().split("-").slice(1)].join("-"), date: new Date().toLocaleDateString("fr-CH", { day: "2-digit", month: "2-digit", year: "numeric" }) };
+  infos = { mat: m.nom, masse: masse(g), lot: masse(g * etat.qte), qte: `${nb(etat.qte)} pièce${etat.qte > 1 ? "s" : ""}`, ref: [etat.forme.toUpperCase(), ...reference().split("-").slice(1)].join("-"), date: datePlan() };
   for (const e of $$("[data-lu]")) e.textContent = lu[e.dataset.lu];
   for (const d of $$(".cote")) { const [r, n] = $$("input", d), v = k[d.dataset.c]; r.value = v; if (document.activeElement !== n || +n.value !== v) n.value = v; r.style.setProperty("--r", ((v - r.min) / (r.max - r.min)) * 100 + "%"); erreur(n, ""); }
   tracer();
@@ -234,4 +235,4 @@ fd.addEventListener("submit", (e) => {
   recap.append(h, dl, p, b); recap.hidden = false; recap.focus({ preventScroll: true }); recap.scrollIntoView({ block: "center", behavior: calme.matches ? "auto" : "smooth" });
 });
 
-const venu = ouvrirLien(); if (!venu) { reglages(); synchroniser(); } maj(); livraisons(); prete = true; if (venu) montrer(); calculer(); document.fonts?.ready.then(tracer);
+const venu = ouvrirLien(); if (!venu) { reglages(); synchroniser(); } maj(); livraisons(); prete = true; setInterval(() => { if (infos.date !== datePlan()) { maj(); livraisons(); } }, 30000); /* minuit passe */ if (venu) montrer(); calculer(); document.fonts?.ready.then(tracer);
