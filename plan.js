@@ -101,7 +101,7 @@ const FEUILLES = {
       o += po([[L - w, dd / 2], [L - 5 - gm, dd / 2], [L - 5 - gm, gd / 2], [L - 5, gd / 2], [L - 5, dd / 2], [L - 1, dd / 2], [L, dd / 2 - 1], [L, bas]].map(([z, q]) => [B(z), C(q)]), "t") + po(bo, "f") + po(bb, "f");
       for (const [z, q] of [[L - 5 - gm, gd / 2], [L - 5, gd / 2], [L - 1, dd / 2]]) o += li(B(z), C(q), B(z), C(bas), "t");
       o += coteH(B(L - 5 - gm), B(L - 5), yb - 5.5, yb, yb, nf(gm), { sens: -1 }) + coteH(B(L - 5), B(L), yb - 5.5, yb, C(dd / 2 - 1), "5") + rappel(B(L - 5 - gm / 2), C(gd / 2), B(L - 5 - gm / 2) - 3, C(bas) + 7, -1, "Ø" + nf(gd)) + tx(B(L - w / 2), yb - 13, `B (${sd}:1)`, "middle", 4.4, "b");
-      const xv = (gauche ? xk + r * s + 36 : B(L) + 10); return { o, vides: [[xv, b2 + 5, 285 - xv, 158 - b2 - 5]], notes: ["Chanfreins non cotés 1 × 45°, trous 0,5 × 45°.", `Congés non cotés R${nf(R)}.`, "Trous également répartis, l’un face à la rainure.", `Centres aux deux bouts : ISO 6411-A ${nf(g.cd)}/${nf(cD)}.`, `Rainure DIN 6885-1, gorge B DIN 471 pour arbre de ${dd}.`, c && !place ? `Portée Ø${d} ${c} : Ra 0,8.` : ""] };
+      const xv = (gauche ? xk + r * s + 36 : B(L) + 10); return { o, vides: [[xv, b2 + 5, 285 - xv, 158 - b2 - 5]], notes: ["Chanfreins non cotés 1 × 45°, trous 0,5 × 45°.", `Congés non cotés R${nf(R)}.`, "Trous équirépartis, l’un face à la rainure.", `Centres aux deux bouts : ISO 6411-A ${nf(g.cd)}/${nf(cD)}.`, `Rainure DIN 6885-1, gorge B DIN 471 pour arbre de ${dd}.`, c && !place ? `Portée Ø${d} ${c} : Ra 0,8.` : ""] };
     },
   },
   bague: {
@@ -131,7 +131,7 @@ const FEUILLES = {
       }
       o += ce(ex, yc, (D / 2) * s, "t") + ce(ex, yc, Ro * s, "t") + ce(ex, yc, ri * s, "t") + axe(ex - (D / 2) * s - 3, yc, ex + (D / 2) * s + 1, yc) + axe(ex, Y(D / 2) - 3, ex, Y(-D / 2) + 3);
       const yo = creux(Ro)(h); o += coteH(ex - h * s, ex + h * s, Y(D / 2) - 6.5, Y(yo), Y(yo), "8 × Ø" + nf(2 * h)) + tx(ex, Y(D / 2) - 14.5, "A-A", "middle", 4.4, "b");
-      { const xv = ex + (D / 2) * s + 6; vides.push([xv, 14, 285 - xv, 144], [24, b2 + 5, 259, 158 - b2 - 5]); } return { o, vides, notes: ["Pièce symétrique par rapport au plan A-A.", "Chanfreins non cotés 1 × 45°.", "Trous également répartis.", `Gorges extérieures : toutes à Ø${nf(2 * Ro)}.`, c && !place ? `Alésage Ø${d} H7 : Ra 0,8.` : ""] };
+      { const xv = ex + (D / 2) * s + 6; vides.push([xv, 14, 285 - xv, 144], [24, b2 + 5, 259, 158 - b2 - 5]); } return { o, vides, notes: ["Pièce symétrique par rapport au plan A-A.", "Chanfreins non cotés 1 × 45°.", "Trous équirépartis.", `Gorges extérieures : toutes à Ø${nf(2 * Ro)}.`, c && !place ? `Alésage Ø${d} H7 : Ra 0,8.` : ""] };
     },
   },
   buse: {
@@ -150,7 +150,7 @@ const FEUILLES = {
       // Vue de gauche : le six pans, le corps et l'alésage jusqu'au col
       const ex = X(L) + 27 + ap * s, hexa = Array.from({ length: 6 }, (_, i) => [ex + r30 * s * Math.sin((i * Math.PI) / 3), yc - r30 * s * Math.cos((i * Math.PI) / 3)]);
       o += po(hexa, "t", 1) + ce(ex, yc, ap * s, "t") + ce(ex, yc, (D / 2) * s, "t") + ce(ex, yc, ri * s, "t") + ce(ex, yc, (col / 2) * s, "t") + axe(ex - ap * s - 3, yc, ex + ap * s + 1, yc) + axe(ex, yc - R - 3, ex, yc + R + 3) + coteH(ex - ap * s, ex + ap * s, b1, yc + (R / 2), yc + (R / 2), nf(2 * ap));
-      { const xv = ex + ap * s + 6; vides.push([xv, 14, 285 - xv, 144], [24, b2 + 5, 259, 158 - b2 - 5]); } return { o, vides, notes: ["Vue de face en coupe longitudinale.", "Chanfreins non cotés 1 × 45°, six pans 30°.", "Congé sous le six pans R2.", "Rayons et angles rentrants non cotés : R0,2 maxi.", c ? `Col Ø${col} H7 : Ra 0,8.` : ""] };
+      { const xv = ex + ap * s + 6; vides.push([xv, 14, 285 - xv, 144], [24, b2 + 5, 259, 158 - b2 - 5]); } return { o, vides, notes: ["Vue de face en coupe longitudinale.", "Chanfreins non cotés 1 × 45°, six pans 30°.", "Congé R2 sous le six pans.", "Rayons et angles rentrants non cotés : R0,2 maxi.", c ? `Col Ø${col} H7 : Ra 0,8.` : ""] };
     },
   },
 };

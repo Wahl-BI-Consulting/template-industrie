@@ -150,7 +150,7 @@
       </div>
       <div class="schema" id="schema" role="img" aria-labelledby="aju-dit"></div>
       <div class="ajust-res" aria-live="polite">
-        <div><p id="aju-dit" class="dit"></p><button type="button" class="simple" id="reporter"></button><p class="aide" id="reporter-non" hidden>Le plan de l’axe reçoit les portées entières, de Ø 12 à 60 mm.</p></div>
+        <div><p id="aju-dit" class="dit"></p><button type="button" class="simple" id="reporter"></button><p class="aide" id="reporter-non" hidden>Le plan de l’axe accepte les diamètres sans décimale, de Ø 12 à 60 mm.</p></div>
         <table><caption class="sr">Cotes limites en millimètres</caption>
           <thead><tr><th scope="col">Cotes limites</th><th scope="col">Mini</th><th scope="col">Maxi</th></tr></thead>
           <tbody><tr><th scope="row">Alésage H7</th><td id="r-al-i"></td><td id="r-al-s"></td></tr><tr><th scope="row">Arbre <span id="r-ar"></span></th><td id="r-ar-i"></td><td id="r-ar-s"></td></tr></tbody>
@@ -172,7 +172,7 @@
         <tr><td>6</td><th scope="row">Centres d’usinage 5 axes</th><td>Géométries complexes en une seule prise</td><td>Courses 800 × 600 × 550 mm</td></tr>
         <tr><td>5</td><th scope="row">Centres de fraisage 3 axes</th><td>Blocs, plaques et corps mécaniques</td><td>Courses 1000 × 500 × 500 mm</td></tr>
         <tr><td>3</td><th scope="row">Rectifieuses cylindriques</th><td>Portées ajustées, jusqu’à Ra 0,2</td><td>Pièces jusqu’à Ø 320 mm</td></tr>
-        <tr><td>2</td><th scope="row">Machines à mesurer 3D</th><td>Contrôle du premier article et des séries</td><td>Salle à 20 °C, ± 1 °C</td></tr>
+        <tr><td>2</td><th scope="row">Machines à mesurer 3D</th><td>Contrôle de la première pièce et des séries</td><td>Salle à 20 °C, ± 1 °C</td></tr>
       </tbody>
     </table>
     </div>
@@ -188,7 +188,7 @@
   <div class="large">
     <div class="controle-texte">
       <h2 id="t-con">Chaque lot part avec ses mesures</h2>
-      <p>Le premier article est mesuré avant de lancer la série. Ensuite, les cotes critiques sont relevées à intervalle fixe et reportées sur une carte de suivi.</p>
+      <p>La première pièce est mesurée avant de lancer la série. Ensuite, les cotes critiques sont relevées à intervalle fixe et reportées sur une carte de suivi.</p>
       <p>Le numéro de lot relie la pièce livrée à la barre dont elle est issue. Sur demande, le dossier de contrôle est archivé dix ans.</p>
     </div>
     <div class="rapport">
@@ -251,7 +251,7 @@
       <div class="champ"><label for="f-tol">Tolérance la plus serrée</label><select id="f-tol" name="tolerance"><option>Selon le plan</option><option>Tolérances générales ISO 2768-m</option><option>± 0,05 mm</option><option>± 0,01 mm</option><option>± 0,002 mm</option><option>À définir ensemble</option></select></div>
       <div class="champ"><label for="f-sem">Livraison souhaitée</label><select id="f-sem" name="semaine"><option>À convenir</option></select></div>
       <div class="champ entier"><label for="f-qtes">Autres quantités à chiffrer <small>(facultatif)</small></label><input id="f-qtes" name="quantites" autocomplete="off" maxlength="80" aria-describedby="f-qtes-a"><p class="aide" id="f-qtes-a">Par exemple 200 et 1’000 pièces.</p></div>
-      <fieldset class="cases entier"><legend>Documents à livrer avec les pièces</legend><label class="case"><input type="checkbox" name="documents" value="certificat matière 3.1"><span>Certificat matière 3.1</span></label><label class="case"><input type="checkbox" name="documents" value="rapport du premier article"><span>Rapport du premier article</span></label><label class="case"><input type="checkbox" name="documents" value="rapport de mesure du lot"><span>Rapport de mesure du lot</span></label></fieldset>
+      <fieldset class="cases entier"><legend>Documents à livrer avec les pièces</legend><label class="case"><input type="checkbox" name="documents" value="certificat matière 3.1"><span>Certificat matière 3.1</span></label><label class="case"><input type="checkbox" name="documents" value="rapport de contrôle de la première pièce"><span>Rapport de contrôle de la première pièce</span></label><label class="case"><input type="checkbox" name="documents" value="rapport de mesure du lot"><span>Rapport de mesure du lot</span></label></fieldset>
       <div class="champ entier"><label for="f-msg">Fonction de la pièce, traitement <small>(facultatif)</small></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
       <label class="case entier"><input type="checkbox" id="f-piece" checked><span>Joindre la pièce dessinée plus haut</span></label>
       <div class="entier envoi"><button class="bouton" type="submit">Voir le récapitulatif</button><p>Démonstration : rien n’est envoyé.</p></div>
