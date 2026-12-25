@@ -1,20 +1,21 @@
 import "./menu.js";
-import { MATIERES, piece, volume, tranches, vue3D } from "./piece.js";
+import { MATIERES, piece, volume, vue3D } from "./piece.js";
+import { dessin, feuille } from "./plan.js";
+import { ajustement } from "./normes.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const nb = (x, d = 0) => { const [e, f] = Math.abs(x).toFixed(d).split("."); return (x < 0 ? "−" : "") + e.replace(/\B(?=(\d{3})+$)/g, "’") + (f ? "," + f : ""); };
-const juste = (x) => nb(x, Math.abs(x - Math.round(x)) < 0.01 ? 0 : 1);
 const masse = (g) => (g < 999.5 ? nb(g, g < 10 ? 2 : g < 100 ? 1 : 0) + " g" : nb(g / 1000, g < 1e5 ? 2 : 0) + " kg");
 const cm3 = (mm3) => nb(mm3 / 1000, mm3 < 1e5 ? 2 : 1) + " cm³";
 
 /* ---------- Pièce : état et règles de cotes ---------- */
 const FORMES = {
-  axe: { depart: { L: 190, D: 78, d: 35, e: 14 }, cotes: [["L", "Longueur totale", 80, 320], ["D", "Diamètre du collet", 30, 120], ["d", "Diamètre de la portée", 12, 60], ["e", "Épaisseur du collet", 6, 30]] },
-  bague: { depart: { L: 64, D: 90, d: 58 }, cotes: [["L", "Longueur", 20, 160], ["D", "Diamètre extérieur", 30, 160], ["d", "Diamètre intérieur", 14, 144]] },
-  buse: { depart: { L: 130, D: 56, col: 12, s: 26 }, cotes: [["L", "Longueur", 60, 220], ["D", "Diamètre du corps", 24, 100], ["col", "Diamètre du col", 2, 60], ["s", "Diamètre de sortie", 6, 78]] },
+  axe: { depart: { L: 190, D: 78, d: 35, e: 14 }, ajust: ["Tolérance de la portée", "d", ["g6", "h6", "k6", "p6"]], cotes: [["L", "Longueur totale", 80, 320], ["D", "Diamètre du collet", 30, 120], ["d", "Diamètre de la portée", 12, 60], ["e", "Épaisseur du collet", 6, 30]] },
+  bague: { depart: { L: 64, D: 90, d: 58 }, ajust: ["Tolérance de l’alésage", "d", ["H7"]], cotes: [["L", "Longueur", 20, 160], ["D", "Diamètre extérieur", 30, 160], ["d", "Diamètre intérieur", 14, 144]] },
+  buse: { depart: { L: 130, D: 56, col: 12, s: 26 }, ajust: ["Tolérance du col", "col", ["H7"]], cotes: [["L", "Longueur", 60, 220], ["D", "Diamètre du corps", 24, 100], ["col", "Diamètre du col", 2, 60], ["s", "Diamètre de sortie", 6, 78]] },
 };
-const etat = { forme: "axe", mat: "inox", qte: 50, k: Object.fromEntries(Object.entries(FORMES).map(([f, x]) => [f, { ...x.depart }])) };
+const etat = { forme: "axe", mat: "inox", qte: 50, ajust: { axe: "g6", bague: "H7", buse: "H7" }, k: Object.fromEntries(Object.entries(FORMES).map(([f, x]) => [f, { ...x.depart }])) };
 
 // Après un réglage, les autres cotes s'ajustent pour que la pièce reste usinable. Rend l'explication.
 function accorder(cle) {
@@ -32,59 +33,21 @@ function accorder(cle) {
   return dit.join(" ");
 }
 
-/* ---------- Plan coté ---------- */
-let numero = 0;
-function dessin(p, w, h, { cotes = true, vif = "" } = {}) {
-  const id = "h" + ++numero, etroit = w < 480, pas = cotes ? (etroit ? 25 : 32) : 0, gauche = p.cotes.filter((c) => c.cote === -1).length, droite = p.cotes.filter((c) => c.cote === 1).length;
-  const ml = 14 + pas * gauche, mr = 14 + pas * droite, mh = 14, mb = cotes ? 18 + pas * 2 : 14, s = Math.min((w - ml - mr) / p.L, (h - mh - mb) / (2 * p.Rmax));
-  const x0 = ml + (w - ml - mr - p.L * s) / 2, yc = mh + (h - mh - mb) / 2, X = (z) => +(x0 + z * s).toFixed(1), Y = (r) => +(yc - r * s).toFixed(1);
-  const tr = tranches(p.segPlan || p.seg), seg = (a, b, c, d, k) => `<line class="${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
-  const haut = tr.map((t) => `${X(t[0])} ${Y(t[2])}L${X(t[1])} ${Y(t[3])}`).join("L"), bas = tr.map((t) => `${X(t[0])} ${Y(-t[2])}L${X(t[1])} ${Y(-t[3])}`).reverse().map((q) => q.split("L").reverse().join("L")).join("L");
-  let o = `<defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#15181C" stroke-width="1.1"/></pattern><linearGradient id="${id}g" x2="0" y2="1"><stop offset="0" stop-color="#c4c9ce"/><stop offset=".3" stop-color="#fff"/><stop offset=".7" stop-color="#e3e6e9"/><stop offset="1" stop-color="#b4bac0"/></linearGradient></defs>`;
-  o += `<path d="M${haut}L${bas}Z" style="fill:url(#${id}g)" class="trait"/>`;
-  // Arêtes visibles de la vue extérieure
-  const pente = (t) => Math.atan2(t[3] - t[2], t[1] - t[0]);
-  tr.forEach((t, i) => { if (!i) return; const q = tr[i - 1], r = Math.max(q[3], t[2]); if (Math.abs(q[3] - t[2]) > 0.05 || Math.abs(pente(q) - pente(t)) > 0.36) o += seg(X(t[0]), p.plein ? Y(r) : Y(0), X(t[0]), Y(-r), "fin"); });
-  if (p.hexa) o += seg(X(p.hexa.z0 + 2), Y(-p.hexa.r30 / 2), X(p.hexa.z1 - 2), Y(-p.hexa.r30 / 2), "trait");
-  if (!p.plein) {
-    // Demi-coupe : moitié haute hachurée, intérieur visible
-    const inte = tr.map((t) => `${X(t[0])} ${Y(t[4])}L${X(t[1])} ${Y(t[5])}`).reverse().map((q) => q.split("L").reverse().join("L")).join("L");
-    o += `<path d="M${haut}L${X(p.L)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="#fff"/>`;
-    tr.forEach((t, i) => { if (i && Math.abs(t[4] - tr[i - 1][5]) + Math.abs((t[5] - t[4]) - (tr[i - 1][5] - tr[i - 1][4])) > 0.01) o += seg(X(t[0]), Y(0), X(t[0]), Y(t[4]), "fin"); });
-    o += `<path d="M${haut}L${inte}Z" fill="#fff"/><path d="M${haut}L${inte}Z" style="fill:url(#${id})" class="trait"/>` + seg(X(0), Y(0), X(0), Y(tr[0][4]), "trait") + seg(X(p.L), Y(0), X(p.L), Y(tr.at(-1)[5]), "trait");
-  }
-  if (p.radiales) {
-    const { zc, h: t, ro, ri } = p.radiales, a = X(zc - t), b = X(zc + t), q = Math.SQRT1_2 * ro;
-    o += `<path d="M${a} ${Y(ro)}V${Y(ri)}H${b}V${Y(ro)}" fill="#fff"/>` + seg(a, Y(ro), a, Y(ri), "trait") + seg(b, Y(ro), b, Y(ri), "trait") + seg(X(zc), Y(ro + 6 / s), X(zc), Y(ri - 6 / s), "axe");
-    o += `<path class="trait" d="M${a} ${Y(0)}A${t * s} ${t * s} 0 0 0 ${b} ${Y(0)}"/><ellipse class="trait" cx="${X(zc)}" cy="${Y(-q)}" rx="${t * s}" ry="${t * s * 0.707}"/>`;
-  }
-  if (p.rainure) { const { zc, lc, bl } = p.rainure; o += `<rect class="trait" style="fill:#d9dde1" x="${X(zc - lc / 2)}" y="${Y(bl / 2)}" width="${lc * s}" height="${bl * s}" rx="${(bl / 2) * s}"/>`; }
-  for (const t of p.percees || []) for (const e of [1, -1]) o += seg(X(t.z1), Y(e * t.Rc + t.h), X(t.z2), Y(e * t.Rc + t.h), "cache") + seg(X(t.z1), Y(e * t.Rc - t.h), X(t.z2), Y(e * t.Rc - t.h), "cache") + seg(X(t.z1) - 7, Y(e * t.Rc), X(t.z2) + 7, Y(e * t.Rc), "axe");
-  o += seg(X(0) - 10, yc, X(p.L) + 10, yc, "axe");
-  if (cotes) for (const c of p.cotes) {
-    let g = "";
-    if (c.t === "L") {
-      const y = Y(-p.Rmax) + 14 + pas * (c.niv - 1) + 10, a = X(c.a), b = X(c.b), t = juste(c.b - c.a), serre = b - a < t.length * 8 + 22, m = (a + b) / 2;
-      g = seg(a, Y(-c.ra) + 3, a, y + 5, "") + seg(b, Y(-c.rb) + 3, b, y + 5, "") + (serre ? seg(a - 13, y, b + 13, y, "") + `<path d="M${a} ${y}l-8-3v6zM${b} ${y}l8-3v6z"/>` : seg(a, y, b, y, "") + `<path d="M${a} ${y}l8-3v6zM${b} ${y}l-8-3v6z"/>`) + `<text x="${m}" y="${serre ? y - 6 : y + 4.5}">${t}</text>`;
-    } else {
-      const x = c.cote < 0 ? X(0) - 10 - pas * (c.niv - 0.5) : X(p.L) + 10 + pas * (c.niv - 0.5), a = Y(c.r), b = Y(-c.r), t = "Ø " + juste(c.r * 2), serre = b - a < t.length * 8 + 22, xa = X(c.z) + (c.cote < 0 ? -3 : 3);
-      g = seg(xa, a, x + c.cote * 5, a, "") + seg(xa, b, x + c.cote * 5, b, "") + (serre ? seg(x, a - 13, x, b + 13, "") + `<path d="M${x} ${a}l-3-8h6zM${x} ${b}l-3 8h6z"/>` : seg(x, a, x, b, "") + `<path d="M${x} ${a}l-3 8h6zM${x} ${b}l-3-8h6z"/>`);
-      const ty = serre ? a - 18 - t.length * 3.9 : yc; g += `<text transform="translate(${x + (serre ? 4 : 4.5)} ${ty}) rotate(-90)">${t}</text>`;
-    }
-    o += `<g class="dim${c.cle && c.cle === vif ? " vif" : ""}">${g}</g>`;
-  }
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cotes ? "Plan coté" : "Dessin"} : ${p.nom.toLowerCase()}, longueur ${Math.round(p.L)} mm">${o}</svg>`;
-}
+const classe = () => etat.ajust[etat.forme], reference = () => [etat.forme, ...FORMES[etat.forme].cotes.map(([c]) => etat.k[etat.forme][c]), ...(classe() ? [classe()] : [])].join("-");
+// Délais indicatifs de l'atelier : [jusqu'à, semaines]
+const DELAIS = [[10, 3], [500, 4], [5000, 6], [50000, 8]], delai = (q) => DELAIS.find((l) => q <= l[0]);
 
 /* ---------- Affichage de la pièce ---------- */
-const plan = $("#plan"), avis = $("#avis"), cotesBox = $("#cotes"); let P, vif = "", hero = null, iso = null, prete = false;
+const plan = $("#plan"), avis = $("#avis"), outil = $("#outil"), cotesBox = $("#cotes"); let P, infos, vif = "", hero = null, iso = null, prete = false;
 function reglages() {
-  const k = etat.k[etat.forme];
+  const k = etat.k[etat.forme], [titre, , classes] = FORMES[etat.forme].ajust;
+  $("#ajust").innerHTML = `<fieldset class="choix"><legend>${titre}</legend>${[...classes, ""].map((c) => `<label><input type="radio" name="classe" value="${c}"${etat.ajust[etat.forme] === c ? " checked" : ""}><span>${c || "ISO 2768-m"}</span></label>`).join("")}</fieldset>`;
   cotesBox.innerHTML = FORMES[etat.forme].cotes.map(([c, nom, a, b]) => `<div class="cote" data-c="${c}"><label for="c-${c}">${nom}, en mm</label><input type="range" min="${a}" max="${b}" value="${k[c]}" aria-label="${nom}, curseur"><input id="c-${c}" type="number" inputmode="numeric" min="${a}" max="${b}" step="1" value="${k[c]}" aria-describedby="e-${c}"><p class="erreur" id="e-${c}"></p></div>`).join("");
 }
 function maj() {
   const k = etat.k[etat.forme], m = MATIERES[etat.mat]; P = piece(etat.forme, k);
-  const V = volume(P), g = (V / 1000) * m.rho, lu = { D: nb(Math.round(P.Rmax * 2)) + " mm", V: cm3(V), M: masse(g), nom: P.nom, mat: m.nom, lot: `${masse(g * etat.qte)} (${nb(etat.qte)})` };
+  const V = volume(P), g = (V / 1000) * m.rho, lu = { D: nb(Math.round(P.Rmax * 2)) + " mm", V: cm3(V), M: masse(g), lot: masse(g * etat.qte), delai: delai(etat.qte)[1] + " semaines" };
+  infos = { mat: m.nom, masse: masse(g), lot: masse(g * etat.qte), qte: `${nb(etat.qte)} pièce${etat.qte > 1 ? "s" : ""}`, ref: [etat.forme.toUpperCase(), ...reference().split("-").slice(1)].join("-"), date: new Date().toLocaleDateString("fr-CH", { day: "2-digit", month: "2-digit", year: "numeric" }) };
   for (const e of $$("[data-lu]")) e.textContent = lu[e.dataset.lu];
   for (const d of $$(".cote")) { const [r, n] = $$("input", d), v = k[d.dataset.c]; r.value = v; if (document.activeElement !== n || +n.value !== v) n.value = v; r.style.setProperty("--r", ((v - r.min) / (r.max - r.min)) * 100 + "%"); erreur(n, ""); }
   tracer();
@@ -94,9 +57,12 @@ function maj() {
   $("#jointe-txt").textContent = resume();
   for (const v of [hero, iso]) if (v) { v.charger(P); v.mat = etat.mat; } if (hero) cadrer(); else if (prete) $(".secours").innerHTML = dessin(P, 900, 360, { cotes: false }); demander();
 }
-const resume = () => `${P.nom}, ${MATIERES[etat.mat].nom}, ${FORMES[etat.forme].cotes.map(([c, n]) => `${n.toLowerCase()} ${etat.k[etat.forme][c]} mm`).join(", ")}, ${nb(etat.qte)} pièce${etat.qte > 1 ? "s" : ""}`;
+const resume = () => `${P.nom}, ${MATIERES[etat.mat].nom}, ${FORMES[etat.forme].cotes.map(([c, n]) => `${n.toLowerCase()} ${etat.k[etat.forme][c]} mm${classe() && c === FORMES[etat.forme].ajust[1] ? " " + classe() : ""}`).join(", ")}, ${infos.qte}`;
+// Feuille A4 dès que la place suffit à la lire, vue réduite sinon
+const a4 = () => feuille(P, { ajust: classe(), infos });
 function tracer() {
-  const r = plan.getBoundingClientRect(); if (r.width) plan.innerHTML = dessin(P, Math.round(r.width), Math.round(plan.clientHeight), { vif });
+  const l = plan.clientWidth, grand = l >= 760; outil.classList.toggle("a4", grand);
+  if (l) plan.innerHTML = grand ? feuille(P, { ajust: classe(), vif, infos }) : dessin(P, l, plan.clientHeight, { vif, ajust: classe() });
   const m = $("#mini").getBoundingClientRect(); if (m.width) $("#mini").innerHTML = dessin(P, Math.round(m.width), 150, { cotes: false });
 }
 function erreur(champ, texte) { champ.toggleAttribute("aria-invalid", !!texte); if (texte) champ.setAttribute("aria-invalid", "true"); const e = document.getElementById(champ.getAttribute("aria-describedby")); if (e && e.textContent !== texte) e.textContent = texte; return !!texte; }
@@ -111,10 +77,37 @@ cotesBox.addEventListener("input", (e) => {
   if (n.type === "number" && (n.value === "" || !Number.isInteger(v) || v < +n.min || v > +n.max)) return erreur(n, `Un nombre entier entre ${n.min} et ${n.max} mm.`);
   etat.k[etat.forme][c] = v; vif = c; avis.textContent = accorder(c); maj();
 });
+$("#ajust").addEventListener("change", (e) => { etat.ajust[etat.forme] = e.target.value; vif = FORMES[etat.forme].ajust[1]; maj(); });
 cotesBox.addEventListener("focusin", (e) => { vif = e.target.closest(".cote").dataset.c; tracer(); });
 cotesBox.addEventListener("focusout", (e) => { const n = e.target; if (n.type === "number" && n.hasAttribute("aria-invalid")) { n.value = etat.k[etat.forme][n.closest(".cote").dataset.c]; erreur(n, ""); } });
-$("#qte").addEventListener("input", (e) => { const v = Number(e.target.value); if (erreur(e.target, Number.isInteger(v) && v >= 1 && v <= 50000 ? "" : "Une quantité de 1 à 50’000 pièces.")) return; etat.qte = v; maj(); });
-$("#outil").addEventListener("submit", (e) => e.preventDefault());
+$("#qte").addEventListener("input", (e) => { const v = Number(e.target.value); if (erreur(e.target, Number.isInteger(v) && v >= 1 && v <= 50000 ? "" : "Une quantité de 1 à 50’000 pièces.")) return; etat.qte = v; maj(); livraisons(); });
+outil.addEventListener("submit", (e) => e.preventDefault());
+
+/* ---------- Emporter la pièce : impression, fichier SVG, lien ---------- */
+const dit = $("#emporte"), papier = $("#papier"), dire = (t) => { dit.textContent = ""; requestAnimationFrame(() => (dit.textContent = t)); };
+document.body.classList.add("imprimable"); document.head.append(Object.assign(document.createElement("style"), { textContent: "@page{size:A4 landscape;margin:0}" }));
+addEventListener("beforeprint", () => (papier.innerHTML = a4())); addEventListener("afterprint", () => papier.replaceChildren());
+$("#imprimer").addEventListener("click", () => { papier.innerHTML = a4(); print(); });
+$("#svg").addEventListener("click", () => {
+  const u = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + a4()], { type: "image/svg+xml" })), l = Object.assign(document.createElement("a"), { href: u, download: `ostrane-${reference()}.svg` });
+  l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); dire("Plan enregistré au format A4, à l’échelle.");
+});
+const ancre = () => `#piece=${etat.forme}-${FORMES[etat.forme].cotes.map(([c]) => etat.k[etat.forme][c]).join("-")}-${classe() || "libre"}-${etat.mat}-${etat.qte}`;
+$("#lien").addEventListener("click", async () => {
+  history.replaceState(null, "", ancre()); const champ = $("#lien-texte"); let ok = true; try { await navigator.clipboard.writeText(location.href); } catch { ok = false; }
+  champ.parentNode.hidden = ok; champ.value = location.href; if (!ok) champ.select(); dire(ok ? "Lien copié. Il rouvre cette pièce avec ses cotes." : "Lien prêt à copier.");
+});
+const grand = $("#grand"); $("#agrandir").addEventListener("click", () => { $("#grand-plan").innerHTML = a4(); grand.showModal(); }); $("#fermer").addEventListener("click", () => grand.close()); grand.addEventListener("click", (e) => e.target === grand && grand.close());
+// Lecture d'un lien : chaque valeur est contrôlée, rien n'est repris tel quel
+function ouvrirLien() {
+  if (!location.hash.startsWith("#piece=")) return false;
+  const [forme, ...v] = location.hash.slice(7).split("-"), F = Object.hasOwn(FORMES, forme) && FORMES[forme], n = F ? F.cotes.length : 0, [cl, mat, q] = v.slice(n), entier = (x, a, b) => /^\d{1,5}$/.test(x) && +x >= a && +x <= b;
+  const bon = F && v.length === n + 3 && F.cotes.every(([, , a, b], i) => entier(v[i], a, b)) && (cl === "libre" || F.ajust[2].includes(cl)) && Object.hasOwn(MATIERES, mat) && entier(q, 1, 50000);
+  if (bon) { Object.assign(etat, { forme, mat, qte: +q }); etat.ajust[forme] = cl === "libre" ? "" : cl; F.cotes.forEach(([c], i) => (etat.k[forme][c] = +v[i])); $("#qte").value = etat.qte; erreur($("#qte"), ""); }
+  const mot = bon ? accorder("") : "Ce lien ne décrit pas une pièce réalisable. La pièce affichée n’a pas changé."; vif = ""; reglages(); synchroniser(); avis.textContent = mot; return true;
+}
+const montrer = () => { ouvrirCoupe(etat.forme === "buse"); $("#piece").scrollIntoView(); };
+addEventListener("hashchange", () => { if (ouvrirLien()) { maj(); livraisons(); montrer(); } });
 
 /* ---------- Pièce en volume ---------- */
 const scene = $("#scene"), rep = $("#reperes"), bPause = $("#pause"), bCoupe = $("#coupe"); let pause = calme.matches, vues = new Set(), boucle = 0, av = 0;
@@ -144,10 +137,10 @@ function image(t) {
 }
 function demander() { if (hero && !boucle) boucle = requestAnimationFrame(image); }
 function sans3D() { hero = iso = null; scene.classList.remove("vive"); scene.removeAttribute("tabindex"); document.body.classList.add("sans-3d"); $(".scene-actions").hidden = true; rep.innerHTML = ""; $("#vue").hidden = true; if (prete) $(".secours").innerHTML = dessin(P, 900, 360, { cotes: false }); }
-$("#outil").hidden = false; $("#jointe").hidden = false;
+outil.hidden = false; $("#jointe").hidden = false;
 hero = vue3D($("#vue"), { ...POSE, large: 1.5, perdu: sans3D }); iso = hero && vue3D($("#iso"), { yaw: -0.62, pitch: 0.34, roulis: 0.1, large: 0.92, perdu: sans3D });
 if (iso) {
-  scene.classList.add("vive"); scene.tabIndex = 0; $(".scene-actions").hidden = false; cadrer(); iso.taille = 1.12; hero.tour = iso.tour = 0.75;
+  scene.classList.add("vive"); scene.tabIndex = 0; $(".scene-actions").hidden = false; cadrer(); iso.taille = 1.78; hero.tour = iso.tour = 0.75;
   new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? vues.add(e.target) : vues.delete(e.target); av = performance.now(); demander(); }).observe(scene);
   new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? vues.add(e.target) : vues.delete(e.target); av = performance.now(); demander(); }).observe($(".iso"));
   document.addEventListener("visibilitychange", demander);
@@ -164,24 +157,20 @@ function regler(p) { pause = p; bPause.setAttribute("aria-pressed", p); bPause.t
 function tourner(x, y) { hero.yaw += x; hero.pitch = Math.max(-1, Math.min(1.1, hero.pitch + y)); demander(); }
 let attente; addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(() => { if (hero) cadrer(); tracer(); schema(); demander(); }, 60); });
 
-/* ---------- Ajustements ISO 286 (µm) : [jusqu'à, IT6, IT7, es g6, es k6, ei k6, es p6, ei p6] ---------- */
-const ISO = [[6, 8, 12, -4, 9, 1, 20, 12], [10, 9, 15, -5, 10, 1, 24, 15], [18, 11, 18, -6, 12, 1, 29, 18], [30, 13, 21, -7, 15, 2, 35, 22], [50, 16, 25, -9, 18, 2, 42, 26], [80, 19, 30, -10, 21, 2, 51, 32], [120, 22, 35, -12, 25, 3, 59, 37]];
-export function ajustement(D, arbre) {
-  const [, it6, it7, g, ks, ki, ps, pi] = ISO.find((l) => D <= l[0]), [es, ei] = { g6: [g, g - it6], h6: [0, -it6], k6: [ks, ki], p6: [ps, pi] }[arbre];
-  return { ES: it7, EI: 0, es, ei, jeuMax: it7 - ei, jeuMin: -es, haut: Math.max(it7, ps), bas: g - it6 };
-}
-let A = null, vu = null, dia = 35, anim = 0;
+/* ---------- Ajustements ISO 286 ---------- */
+let vu = null, anim = 0;
 const signe = (x) => (x > 0 ? "+" : "") + nb(x);
 function calculer(e) {
   const champ = $("#dia"), cur = $("#dia-c"), arbre = $('input[name="arbre"]:checked').value;
   if (e?.target === cur) champ.value = cur.value;
   const v = Number(champ.value.trim().replace(",", ".") || NaN);
-  if (erreur(champ, v > 3 && v <= 120 ? "" : "Un diamètre de plus de 3 mm et jusqu’à 120 mm, par exemple 35 ou 12,5.")) return;
-  dia = v; cur.value = Math.round(v); cur.style.setProperty("--r", ((cur.value - cur.min) / (cur.max - cur.min)) * 100 + "%");
+  if (erreur(champ, v >= 1 && v <= 180 ? "" : "Un diamètre de 1 à 180 mm, par exemple 35 ou 12,5.")) return;
+  cur.value = Math.round(v); cur.style.setProperty("--r", ((cur.value - cur.min) / (cur.max - cur.min)) * 100 + "%");
   const a = ajustement(v, arbre), mm = (µ) => nb(v + µ / 1000, Math.max(3, (String(v).split(".")[1] || "").length)), nom = `Ø ${nb(v, (String(v).split(".")[1] || "").length)} H7/${arbre}`;
   $("#r-al-i").textContent = mm(0); $("#r-al-s").textContent = mm(a.ES); $("#r-ar").textContent = arbre; $("#r-ar-i").textContent = mm(a.ei); $("#r-ar-s").textContent = mm(a.es);
   $("#aju-dit").textContent = nom + " : " + (a.jeuMin >= 0 ? `toujours du jeu, de ${nb(a.jeuMin)} à ${nb(a.jeuMax)} µm.` : a.jeuMax <= 0 ? `toujours serré, de ${nb(-a.jeuMax)} à ${nb(-a.jeuMin)} µm.` : `selon les pièces, jusqu’à ${nb(a.jeuMax)} µm de jeu ou ${nb(-a.jeuMin)} µm de serrage.`);
-  A = a; const de = vu || { ...a }, t0 = performance.now(); cancelAnimationFrame(anim);
+  const portable = Number.isInteger(v) && v >= 12 && v <= 60; $("#reporter").hidden = !portable; $("#reporter").textContent = `Porter Ø ${v} ${arbre} sur le plan de l’axe`; $("#reporter-non").hidden = portable;
+  const de = vu || { ...a }, t0 = performance.now(); cancelAnimationFrame(anim);
   const pas = (t) => { const f = calme.matches ? 1 : Math.min(1, (t - t0) / 420), q = 1 - (1 - f) ** 3; vu = {}; for (const k in a) vu[k] = de[k] + (a[k] - de[k]) * q; schema(arbre); if (f < 1) anim = requestAnimationFrame(pas); };
   pas(t0);
 }
@@ -203,12 +192,21 @@ function schema(arbre = $('input[name="arbre"]:checked').value) {
   });
   $("#schema").innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`;
 }
+$("#reporter").addEventListener("click", () => {
+  etat.forme = "axe"; etat.k.axe.d = Number($("#dia").value.replace(",", ".")); etat.ajust.axe = $('input[name="arbre"]:checked').value; vif = "d"; reglages(); synchroniser(); avis.textContent = accorder("d"); ouvrirCoupe(false); maj();
+  $("#piece").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth" }); $("#c-d").focus({ preventScroll: true });
+});
 $("#iso286").hidden = false; $("#iso286").addEventListener("input", calculer); $("#iso286").addEventListener("submit", (e) => e.preventDefault());
 
 /* ---------- Demande de devis ---------- */
-{ // Livraison : lundis à venir, dès trois semaines
-  const l = new Date(); l.setHours(12, 0, 0, 0); l.setDate(l.getDate() + ((8 - l.getDay()) % 7 || 7) + 14); const f = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric" });
-  for (let i = 0; i < 8; i++) { $("#f-sem").add(new Option("Semaine du " + f.format(l).replace(/^1 /, "1er "))); l.setDate(l.getDate() + 7); }
+// Livraison : lundis à venir, une fois passé le délai de la quantité choisie
+function livraisons() {
+  const s = $("#f-sem"), choix = s.value, [max, sem] = delai(etat.qte), l = new Date(), f = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long", year: "numeric" }), jour = () => f.format(l).replace(/^1 /, "1er ");
+  l.setHours(12, 0, 0, 0); l.setDate(l.getDate() + 7 * sem); l.setDate(l.getDate() + ((8 - l.getDay()) % 7)); s.length = 1;
+  $("#delai-dit").textContent = `Pour ${infos.qte} commandée${etat.qte > 1 ? "s" : ""} aujourd’hui, livraison dès le ${jour()}.`;
+  for (let i = 0; i < 8; i++) { s.add(new Option("Semaine du " + jour())); l.setDate(l.getDate() + 7); }
+  if ([...s.options].some((o) => o.value === choix)) s.value = choix;
+  for (const t of $$("#delais tbody tr")) t.classList.toggle("actif", +t.dataset.max === max);
 }
 const REGLES = { nom: [(v) => v.trim().length > 1, "Indiquez un nom."], courriel: [(v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()), "Indiquez un courriel complet, par exemple prenom@societe.ch."], tel: [(v) => !v.trim() || v.replace(/\D/g, "").length >= 9, "Ce numéro semble incomplet."] };
 const verifier = (c) => { const r = REGLES[c.name]; return !r || !erreur(c, r[0](c.value) ? "" : r[1]); };
@@ -217,11 +215,11 @@ fd.addEventListener("focusout", (e) => { if (e.target.value) verifier(e.target);
 fd.addEventListener("input", (e) => { if (e.target.hasAttribute("aria-invalid")) verifier(e.target); });
 fd.addEventListener("submit", (e) => {
   e.preventDefault(); const refus = [...fd.elements].filter((c) => !verifier(c)); if (refus.length) { recap.hidden = true; refus[0].focus(); return; }
-  const d = Object.fromEntries(new FormData(fd)), lignes = [["Nom", d.nom], ["Société", d.societe], ["Courriel", d.courriel], ["Téléphone", d.tel], ["Pièce", $("#f-piece").checked ? resume() : "à décrire avec le bureau d’études"], ["Masse estimée", $("#f-piece").checked ? masse((volume(P) / 1000) * MATIERES[etat.mat].rho) + " par pièce" : ""], ["Tolérance", d.tolerance], ["Livraison", d.semaine], ["Précisions", d.message]];
+  const d = Object.fromEntries(new FormData(fd)), lignes = [["Nom", d.nom], ["Société", d.societe], ["Courriel", d.courriel], ["Téléphone", d.tel], ["Pièce", $("#f-piece").checked ? resume() : "à décrire avec le bureau d’études"], ["Masse estimée", $("#f-piece").checked ? masse((volume(P) / 1000) * MATIERES[etat.mat].rho) + " par pièce" : ""], ["Tolérance", d.tolerance], ["Autres quantités", d.quantites], ["Documents", new FormData(fd).getAll("documents").join(", ")], ["Livraison", d.semaine], ["Précisions", d.message]];
   recap.replaceChildren(); const h = document.createElement("h3"), dl = document.createElement("dl"), p = document.createElement("p"), b = document.createElement("button");
   h.textContent = "Récapitulatif de la demande"; for (const [t, v] of lignes) if (v?.trim()) { const a = document.createElement("dt"), c = document.createElement("dd"); a.textContent = t; c.textContent = v.trim(); dl.append(a, c); }
   p.textContent = "Démonstration : rien n’est envoyé."; b.type = "button"; b.className = "bouton"; b.textContent = "Modifier la demande"; b.addEventListener("click", () => { recap.hidden = true; $("#f-nom").focus(); });
   recap.append(h, dl, p, b); recap.hidden = false; recap.focus({ preventScroll: true }); recap.scrollIntoView({ block: "center", behavior: calme.matches ? "auto" : "smooth" });
 });
 
-reglages(); synchroniser(); maj(); prete = true; calculer(); document.fonts?.ready.then(tracer);
+const venu = ouvrirLien(); if (!venu) { reglages(); synchroniser(); } maj(); livraisons(); prete = true; if (venu) montrer(); calculer(); document.fonts?.ready.then(tracer);

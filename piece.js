@@ -1,4 +1,5 @@
 // Géométrie des pièces (profil, volume) et rendu WebGL du métal tourné.
+import { CLAVETTES, LONGUEURS, GORGES, CENTRES, SURPLATS } from "./normes.js";
 const TAU = Math.PI * 2, NT = 192;
 
 export const MATIERES = {
@@ -7,9 +8,6 @@ export const MATIERES = {
   laiton: { nom: "Laiton CuZn39Pb3", rho: 8.47, f0: [0.9, 0.68, 0.32], rug: 0.13 },
   alu: { nom: "Aluminium 6082", rho: 2.7, f0: [0.86, 0.88, 0.9], rug: 0.21 },
 };
-
-// Rainures de clavette DIN 6885-1 : [jusqu'au diamètre, largeur, profondeur dans l'arbre]
-const CLAVETTES = [[12, 4, 2.5], [17, 5, 3], [22, 6, 3.5], [30, 8, 4], [38, 10, 5], [44, 12, 5], [50, 14, 5.5], [58, 16, 6], [65, 18, 7]];
 
 class Profil {
   constructor(z, r) { this.p = [z, r]; this.seg = []; }
@@ -24,7 +22,7 @@ class Profil {
   }
 }
 
-const H = Math.PI / 2;
+const H = Math.PI / 2, CT = 0.5; // CT : chanfrein à l'entrée des trous
 const cercle = (h) => (f) => [h * Math.cos(f), h * Math.sin(f)];
 const oblong = (demi, h) => (f) => {
   const c = Math.cos(f), s = Math.sin(f), droit = demi - h;
@@ -38,21 +36,22 @@ const oblong = (demi, h) => (f) => {
 export function piece(forme, k) {
   const L = k.L, c = 1;
   if (forme === "axe") {
-    const { d, D, e } = k, dg = Math.round(d * 0.72), dd = Math.round(d * 0.8);
-    const z1 = Math.round(L * 0.22), z2 = z1 + e, z3 = L - Math.round(L * 0.2), R = Math.min(2.5, d / 12), Rf = Math.min(R, (d - dd) / 4);
-    const [, bl, pr] = CLAVETTES.find((x) => d <= x[0]);
-    const zone = z3 - z2, lc = Math.max(bl + 4, Math.round((zone * 0.62) / 5) * 5), zc = (z2 + z3) / 2 + 1;
-    const Rc = (D / 2 + d / 2) / 2 + 0.6, h = Math.min((D - d) * 0.13, Rc * 0.22), trou = { n: 8, Rc, h };
-    const p = new Profil(dg * 0.14, 0)
-      .l(0, dg * 0.12).l(0, dg / 2 - c).l(c, dg / 2).l(z1 - R, dg / 2)
+    const { d, D, e } = k, demi = (x) => Math.floor(x * 2) / 2, dg = Math.round(d * 0.72), [dd, gd, gm] = GORGES.findLast((g) => g[0] <= Math.min(d - 4, d * 0.85));
+    const z1 = Math.round(L * 0.22), z2 = z1 + e, z3 = L - Math.round(L * 0.2), R = Math.max(1, demi(Math.min(2.5, d / 12, (D - d) / 16))), Rf = demi(Math.min(R, (d - dd) / 2 - 1.3));
+    const [, bl, pr, tp, n9] = CLAVETTES.find((x) => d <= x[0]), [, cd, cD] = CENTRES.find((x) => Math.min(dg, dd) <= x[0]);
+    const zone = z3 - z2, lc = LONGUEURS.findLast((x) => x <= Math.max(zone * 0.64, bl + 3)), pk = Math.round((zone - lc) / 2), zc = z2 + pk + lc / 2;
+    const Dp = Math.round((D + d) / 2 + R - 1), Rc = Dp / 2, h = demi(2 * Math.min(((D - d) / 2 - R - 3.5) / 2, (D - d) * 0.13, Rc * 0.22)) / 2, trou = { n: 8, Rc, h };
+    const ca = (cD - cd) * 0.866, cb = ca + cd * 0.6, cp = cb + cd * 0.289; // centre à 60° et son avant-trou
+    const p = new Profil(cp, 0)
+      .l(cb, cd / 2).l(ca, cd / 2).l(0, cD / 2).l(0, dg / 2 - c).l(c, dg / 2).l(z1 - R, dg / 2)
       .conge(z1 - R, dg / 2 + R, R, -H, 0).l(z1, D / 2 - c, { face: trou }).l(z1 + c, D / 2).l(z2 - c, D / 2).l(z2, D / 2 - c)
       .l(z2, d / 2 + R, { face: trou }).conge(z2 + R, d / 2 + R, R, Math.PI, Math.PI + H)
       .l(z3 - c, d / 2, { rainure: { zc, lc, bl, pr } }).l(z3, d / 2 - c).l(z3, dd / 2 + Rf).conge(z3 + Rf, dd / 2 + Rf, Rf, Math.PI, Math.PI + H)
-      .l(L - 7, dd / 2).l(L - 7, dd / 2 - 1.1).l(L - 5.4, dd / 2 - 1.1).l(L - 5.4, dd / 2).l(L - c, dd / 2).l(L, dd / 2 - c).l(L, dd * 0.12).l(L - dd * 0.14, 0);
-    const cf = (Math.PI / 3) * 0.7 * ((h + 0.7) ** 2 + (h + 0.7) * h + h * h) - Math.PI * h * h * 0.7; // chanfrein d'un bord de trou
+      .l(L - 5 - gm, dd / 2).l(L - 5 - gm, gd / 2).l(L - 5, gd / 2).l(L - 5, dd / 2).l(L - c, dd / 2).l(L, dd / 2 - c).l(L, cD / 2).l(L - ca, cd / 2).l(L - cb, cd / 2).l(L - cp, 0);
+    const cf = (Math.PI / 3) * CT * ((h + CT) ** 2 + (h + CT) * h + h * h) - Math.PI * h * h * CT; // chanfrein d'un bord de trou
     const enleve = 8 * (Math.PI * h * h * e + 2 * cf) + volRainure(d / 2, lc, bl, pr);
     return {
-      forme, L, Rmax: D / 2, seg: p.seg, percees: [{ z1, z2, ...trou }], enleve, plein: true, coupe0: 0, rainure: { zc, lc, bl, pr }, nom: "Axe épaulé",
+      forme, L, Rmax: D / 2, seg: p.seg, percees: [{ z1, z2, ...trou }], enleve, plein: true, coupe0: 0, rainure: { zc, lc, bl, pr }, nom: "Axe épaulé", g: { d, D, e, dg, dd, gd, gm, z1, z2, z3, R, Rf, Dp, Rc, h, bl, pr, tp, n9, lc, pk, zc, cd, cD },
       cotes: [
         { t: "D", z: 0, r: dg / 2, cote: -1, niv: 1 }, { t: "D", z: z1, r: D / 2, cote: -1, niv: 2, cle: "D" },
         { t: "D", z: L, r: dd / 2, cote: 1, niv: 1 }, { t: "D", z: z3, r: d / 2, cote: 1, niv: 2, cle: "d" },
@@ -63,8 +62,8 @@ export function piece(forme, k) {
     };
   }
   if (forme === "bague") {
-    const { D, d } = k, ep = (D - d) / 2, g = Math.round(Math.min(2.5, ep * 0.28) * 2) / 2, w = Math.max(2.2, L * 0.055), zj = L * 0.13, gl = Math.round(L * 0.34), zm = L / 2;
-    const h = Math.min(gl * 0.3, (d / 2) * 0.3), Ro = D / 2 - g, trou = { zc: zm, h };
+    const { D, d } = k, ep = (D - d) / 2, g = Math.round(Math.min(2.5, ep * 0.28) * 2) / 2, court = L < 30, w = court ? 1.5 : Math.max(2.5, Math.round(L * 0.11) / 2), zj = court ? 2 : Math.round(L * 0.13), g0 = Math.round(L * 0.34), gl = g0 + ((L - g0) % 2), zm = L / 2;
+    const h = Math.floor(Math.min(gl, d / 2) * 1.2) / 4, Ro = D / 2 - g, trou = { zc: zm, h };
     const p = new Profil(0, d / 2 + c)
       .l(0, D / 2 - c).l(c, D / 2).l(zj, D / 2).l(zj, Ro).l(zj + w, Ro).l(zj + w, D / 2).l(zm - gl / 2, D / 2).l(zm - gl / 2, Ro)
       .l(zm + gl / 2, Ro, { radial: trou }).l(zm + gl / 2, D / 2).l(L - zj - w, D / 2).l(L - zj - w, Ro).l(L - zj, Ro).l(L - zj, D / 2).l(L - c, D / 2).l(L, D / 2 - c)
@@ -72,7 +71,7 @@ export function piece(forme, k) {
     let enleve = 0; const N = 200;
     for (let i = 0; i < N; i++) { const b = -h + ((i + 0.5) * 2 * h) / N; enleve += (Math.sqrt(Ro * Ro - b * b) - Math.sqrt((d * d) / 4 - b * b)) * 2 * Math.sqrt(h * h - b * b) * ((2 * h) / N); }
     return {
-      forme, L, Rmax: D / 2, seg: p.seg, radiales: { zc: zm, h, ro: Ro, ri: d / 2 }, enleve: enleve * 8, coupe0: 0, nom: "Bague",
+      forme, L, Rmax: D / 2, seg: p.seg, radiales: { zc: zm, h, ro: Ro, ri: d / 2 }, enleve: enleve * 8, coupe0: 0, nom: "Bague", g: { d, D, Ro, w, zj, gl, zm, h },
       cotes: [
         { t: "D", z: 0, r: d / 2, cote: -1, niv: 1, cle: "d" }, { t: "D", z: 0, r: D / 2, cote: -1, niv: 2, cle: "D" }, { t: "D", z: L - zj, r: Ro, cote: 1, niv: 1 },
         { t: "L", a: zm - gl / 2, b: zm + gl / 2, ra: Ro, rb: Ro, niv: 1 }, { t: "L", a: 0, b: L, ra: D / 2, rb: D / 2, niv: 2, cle: "L" },
@@ -80,7 +79,7 @@ export function piece(forme, k) {
       reperes: [{ z: zj / 2, r: D / 2, t: D, h: 0.14 }],
     };
   }
-  const { D, col, s } = k, ap = Math.ceil((D * 1.22) / 2), ri = Math.round(D * 0.68) / 2, zh0 = Math.round(L * 0.4), zh1 = Math.round(L * 0.53), t0 = Math.round(L * 0.5), t1 = Math.round(L * 0.56), ze = L * 0.62;
+  const { D, col, s } = k, ap = SURPLATS.find((x) => x >= D * 1.2) / 2, ri = Math.round(D * 0.68) / 2, re = Math.round(D * 0.88) / 2, za = Math.round(L * 0.24), zh0 = Math.round(L * 0.4), zh1 = Math.round(L * 0.53), t0 = Math.round(L * 0.5), t1 = Math.round(L * 0.56), ze = Math.round(L * 0.62);
   const rb = s / 2 + 3.5, r15 = ap / Math.cos(TAU / 24), r30 = ap / Math.cos(TAU / 12);
   // Profil tourné (0), ou section passant par l'hexagone au rayon donné.
   const trace = (rh) => {
@@ -88,13 +87,13 @@ export function piece(forme, k) {
     const p = new Profil(0, ri + c).l(0, D / 2 - c).l(c, D / 2).l(zh0 - 4, D / 2).l(zh0 - 4, D / 2 - 1.5).l(zh0, D / 2 - 1.5);
     p.l(zh0, ap);
     if (rh) p.l(zh0 + hc, rh).l(zh1 - hc, rh).l(zh1, ap); else p.l(zh1, ap, { hexa: 1 });
-    return p.l(zh1, D * 0.44 + 2).conge(zh1 + 2, D * 0.44 + 2, 2, Math.PI, Math.PI + H).l(ze, D * 0.44).l(L - c, rb).l(L, rb - c).l(L, s / 2)
-      .l(t1, col / 2).l(t0, col / 2).l(L * 0.24, ri).l(c, ri).l(0, ri + c).seg;
+    return p.l(zh1, re + 2).conge(zh1 + 2, re + 2, 2, Math.PI, Math.PI + H).l(ze, re).l(L - c, rb).l(L, rb - c).l(L, s / 2)
+      .l(t1, col / 2).l(t0, col / 2).l(za, ri).l(c, ri).l(0, ri + c).seg;
   };
   let hexa = 0; const N = 720;
   for (let i = 0; i < N; i++) { const a = ((i + 0.5) / N) * TAU, r = rayonHexa(a, ap), h = zh1 - zh0, q = 1.1547; const F = (x) => ((h + q * ap) * x * x) / 2 - (q * x * x * x) / 3; hexa += (F(r) - F(ap)) * (TAU / N); }
   return {
-    forme: "buse", L, Rmax: r30, seg: trace(0), segCoupe: trace(r15), segPlan: trace(r30), hexa: { z0: zh0, z1: zh1, ap, r30 }, enleve: -hexa, coupe0: TAU / 24, nom: "Buse",
+    forme: "buse", L, Rmax: r30, seg: trace(0), segCoupe: trace(r15), segPlan: trace(r30), hexa: { z0: zh0, z1: zh1, ap, r30 }, enleve: -hexa, coupe0: TAU / 24, nom: "Buse", g: { D, col, s, ap, r30, ri, re, rb, za, zh0, zh1, t0, t1, ze },
     cotes: [
       { t: "D", z: 0, r: ri, cote: -1, niv: 1 }, { t: "D", z: 0, r: D / 2, cote: -1, niv: 2, cle: "D" }, { t: "D", z: L, r: s / 2, cote: 1, niv: 1, cle: "s" }, { t: "D", z: t1, r: col / 2, cote: 1, niv: 2, cle: "col" },
       { t: "L", a: 0, b: zh0, ra: D / 2, rb: ap, niv: 1 }, { t: "L", a: zh0, b: zh1, ra: ap, rb: ap, niv: 1 }, { t: "L", a: 0, b: L, ra: D / 2, rb: rb, niv: 2, cle: "L" },
@@ -184,7 +183,7 @@ function maillage(p) {
     const n = [-(b[1] - a[1]) / q, (b[0] - a[0]) / q];
     if (seg.hexa) continue;
     if (seg.face) {
-      const { Rc, h } = seg.face, hc = h + 0.7;
+      const { Rc, h } = seg.face, hc = h + CT;
       for (let i = 0; i < 8; i++) secteur(seg, n, 12 + 24 * i, 12, Rc, Rc, cercle(hc), (a, b) => [Math.hypot(Rc + a, b), Math.atan2(b, Rc + a)]);
     } else if (seg.radial) {
       const { zc, h } = seg.radial, r = a[1];
@@ -197,8 +196,8 @@ function maillage(p) {
     } else if (seg.rainure) {
       const { zc, lc, bl, pr } = seg.rainure, r = a[1], za = zc - lc / 2 - 3, zb = Math.min(b[0], zc + lc / 2 + 3), ct = oblong(lc / 2, bl / 2);
       bande(a, [za, r], n, n); if (zb < b[0]) bande([zb, r], b, n, n);
-      bande([za, r], [zb, r], n, n, 132, NT + 108);
-      const { pts, tc } = secteur({ a: [za, r], b: [zb, r] }, n, 120, 12, zc, r, ct, (x, y) => [zc + x, Math.asin(y / r)]);
+      bande([za, r], [zb, r], n, n, 120, NT + 96); // rainure dans l'axe d'un trou du collet
+      const { pts, tc } = secteur({ a: [za, r], b: [zb, r] }, n, 108, 12, zc, r, ct, (x, y) => [zc + x, Math.asin(y / r)]);
       const N = (i) => { const { a, b } = pts[i], dr = lc / 2 - bl / 2, e = Math.abs(a) > dr ? a - Math.sign(a) * dr : 0, q = Math.hypot(e, b) || 1; return [-e / q, 0, -b / q]; }, T2 = (i) => { const m = N(i); return [-m[2], 0, m[0]]; };
       const lig = (f, ao) => ({ pts: pts.map(({ a, b }) => [zc + a, Math.sqrt(r * r - b * b) * (1 - f) + (r - pr) * f, b]), nor: N, tan: T2, ao });
       paroi(tc, [lig(0, 0.8), lig(1, 0.38)]);
@@ -209,8 +208,8 @@ function maillage(p) {
   for (const { z1, z2, Rc, h } of p.percees || []) for (let i = 0; i < 8; i++) {
     const ph = Array.from({ length: 40 }, (_, j) => (j / 40) * TAU), co = ph.map(Math.cos), si = ph.map(Math.sin);
     const lig = (z, ry, nx, ao) => ({ pts: ph.map((_, j) => [z, Rc + ry * co[j], ry * si[j]]), nor: (j) => [nx, -co[j], -si[j]], tan: (j) => [0, -si[j], co[j]], ao });
-    paroi(((12 + 24 * i) / NT) * TAU, [lig(z1, h + 0.7, -1, 0.9), lig(z1 + 0.7, h, -1, 0.8)]); paroi(((12 + 24 * i) / NT) * TAU, [lig(z1 + 0.7, h, 0, 0.7), lig(z1 + (z2 - z1) * 0.35, h, 0, 0.3), lig(z2 - (z2 - z1) * 0.35, h, 0, 0.3), lig(z2 - 0.7, h, 0, 0.7)]);
-    paroi(((12 + 24 * i) / NT) * TAU, [lig(z2 - 0.7, h, 1, 0.8), lig(z2, h + 0.7, 1, 0.9)]);
+    paroi(((12 + 24 * i) / NT) * TAU, [lig(z1, h + CT, -1, 0.9), lig(z1 + CT, h, -1, 0.8)]); paroi(((12 + 24 * i) / NT) * TAU, [lig(z1 + CT, h, 0, 0.7), lig(z1 + (z2 - z1) * 0.35, h, 0, 0.3), lig(z2 - (z2 - z1) * 0.35, h, 0, 0.3), lig(z2 - CT, h, 0, 0.7)]);
+    paroi(((12 + 24 * i) / NT) * TAU, [lig(z2 - CT, h, 1, 0.8), lig(z2, h + CT, 1, 0.9)]);
   }
   if (p.hexa) {
     const { z0, z1, ap } = p.hexa, q = 0.577, nl = Math.hypot(1, q);

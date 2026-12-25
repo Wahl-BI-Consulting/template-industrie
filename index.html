@@ -22,6 +22,8 @@
 <link rel="preload" href="/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="modulepreload" href="/piece.js">
+<link rel="modulepreload" href="/plan.js">
+<link rel="modulepreload" href="/normes.js">
 <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -68,8 +70,8 @@
       </form>
       <dl class="affichage" aria-live="off">
         <div><dt>Diamètre maxi</dt><dd data-lu="D">78 mm</dd></div>
-        <div><dt>Volume</dt><dd data-lu="V">189,1 cm³</dd></div>
-        <div><dt>Masse</dt><dd data-lu="M">1,51 kg</dd></div>
+        <div><dt>Volume</dt><dd data-lu="V">189,8 cm³</dd></div>
+        <div><dt>Masse</dt><dd data-lu="M">1,52 kg</dd></div>
       </dl>
       <a class="bouton" href="#piece">Modifier les cotes</a>
     </div>
@@ -79,27 +81,36 @@
 <section class="etabli" id="piece" aria-labelledby="t-piece">
   <div class="large">
     <h2 id="t-piece">Dessinez la pièce, le plan suit</h2>
-    <p class="chapeau">Choisissez une forme et réglez ses cotes. Le plan, le volume et la masse se recalculent à chaque geste. Le résultat accompagne la demande de devis.</p>
+    <p class="chapeau">Choisissez une forme et réglez ses cotes : le plan se redessine à l’échelle, avec ses tolérances. Il s’imprime en A4, s’enregistre et accompagne la demande de devis.</p>
     <noscript><p class="note">Cet outil a besoin de JavaScript. Une demande de pièce peut aussi se faire par téléphone au +41 32 000 00 00.</p></noscript>
     <form class="atelier" id="outil" hidden novalidate>
       <div class="reglages">
         <fieldset class="choix "><legend>Forme</legend><label><input type="radio" name="forme" value="axe" checked><span>Axe épaulé</span></label><label><input type="radio" name="forme" value="bague"><span>Bague</span></label><label><input type="radio" name="forme" value="buse"><span>Buse</span></label></fieldset>
         <div id="cotes"></div>
+        <div id="ajust"></div>
         <p class="avis" id="avis" role="status"></p>
         <fieldset class="choix deux"><legend>Matière</legend><label><input type="radio" name="mat" value="inox" checked><span>Inox 316L</span></label><label><input type="radio" name="mat" value="titane"><span>Titane grade 5</span></label><label><input type="radio" name="mat" value="laiton"><span>Laiton</span></label><label><input type="radio" name="mat" value="alu"><span>Aluminium 6082</span></label></fieldset>
         <div class="champ court"><label for="qte">Quantité</label><input id="qte" type="number" inputmode="numeric" min="1" max="50000" step="1" value="50" aria-describedby="qte-e"><p class="erreur" id="qte-e"></p></div>
       </div>
       <div class="feuille">
         <div class="plan" id="plan"></div>
-        <div class="iso"><canvas id="iso" aria-hidden="true"></canvas></div>
-        <dl class="cartouche">
-          <div><dt>Désignation</dt><dd data-lu="nom"></dd></div>
-          <div><dt>Matière</dt><dd data-lu="mat"></dd></div>
-          <div><dt>Volume</dt><dd data-lu="V"></dd></div>
-          <div><dt>Masse d’une pièce</dt><dd data-lu="M"></dd></div>
-          <div><dt>Masse du lot</dt><dd data-lu="lot"></dd></div>
-          <div><dt>Tolérances générales</dt><dd>ISO 2768-m, cotes en mm</dd></div>
-        </dl>
+        <div class="suite">
+          <div class="iso"><canvas id="iso" aria-hidden="true"></canvas></div>
+          <dl class="bilan">
+            <div><dt>Volume</dt><dd data-lu="V"></dd></div>
+            <div><dt>Masse d’une pièce</dt><dd data-lu="M"></dd></div>
+            <div><dt>Masse du lot</dt><dd data-lu="lot"></dd></div>
+            <div><dt>Délai indicatif</dt><dd data-lu="delai"></dd></div>
+          </dl>
+          <div class="emporter">
+            <button class="bouton" type="button" id="imprimer">Imprimer le plan en A4</button>
+            <button class="simple" type="button" id="svg">Enregistrer en SVG</button>
+            <button class="simple" type="button" id="lien">Copier le lien de la pièce</button>
+            <button class="simple" type="button" id="agrandir">Voir le plan en grand</button>
+            <p class="lien-champ" hidden><label class="sr" for="lien-texte">Lien de la pièce</label><input id="lien-texte" readonly></p>
+            <p class="emporte" id="emporte" role="status"></p>
+          </div>
+        </div>
       </div>
     </form>
   </div>
@@ -110,10 +121,10 @@
     <h2 id="t-mat">La même pièce dans quatre matières</h2>
     <p class="chapeau" id="mat-phrase">À volume égal, la masse varie du simple au triple. Voici ce que pèse un axe épaulé de 190 mm.</p>
     <ul class="barres" id="barres">
-      <li data-m="inox"><i style="--l:94.3%"></i><h3>Inox 316L</h3><p>7,99 g/cm³. Résiste à la corrosion : vannes, instruments, pièces en contact avec l’eau.</p><strong>1,51 kg</strong></li>
-      <li data-m="titane"><i style="--l:52.3%"></i><h3>Titane grade 5</h3><p>4,43 g/cm³. Léger et très résistant : pièces médicales, aéronautique.</p><strong>838 g</strong></li>
-      <li data-m="laiton"><i style="--l:100%"></i><h3>Laiton CuZn39Pb3</h3><p>8,47 g/cm³. S’usine vite, copeau court : raccords, décolletage en grande série.</p><strong>1,60 kg</strong></li>
-      <li data-m="alu"><i style="--l:31.9%"></i><h3>Aluminium 6082</h3><p>2,70 g/cm³. Boîtiers, supports et ferrures légères.</p><strong>511 g</strong></li>
+      <li data-m="inox"><i style="--l:94.3%"></i><h3>Inox 316L</h3><p>7,99 g/cm³. Résiste à la corrosion : vannes, instruments, pièces en contact avec l’eau.</p><strong>1,52 kg</strong></li>
+      <li data-m="titane"><i style="--l:52.3%"></i><h3>Titane grade 5</h3><p>4,43 g/cm³. Léger et très résistant : pièces médicales, aéronautique.</p><strong>841 g</strong></li>
+      <li data-m="laiton"><i style="--l:100%"></i><h3>Laiton CuZn39Pb3</h3><p>8,47 g/cm³. S’usine vite, copeau court : raccords, décolletage en grande série.</p><strong>1,61 kg</strong></li>
+      <li data-m="alu"><i style="--l:31.9%"></i><h3>Aluminium 6082</h3><p>2,70 g/cm³. Boîtiers, supports et ferrures légères.</p><strong>512 g</strong></li>
     </ul>
   </div>
 </section>
@@ -122,24 +133,24 @@
   <div class="large">
     <div class="ajust-tete">
       <h2 id="t-aju">Combien de jeu entre l’arbre et son logement ?</h2>
-      <p>Pour un alésage H7, les limites ISO 286 donnent les cotes à inscrire sur le plan et le jeu réel au montage. Diamètres de plus de 3 et jusqu’à 120 mm.</p>
+      <p>Pour un alésage H7, les limites ISO 286 donnent les cotes extrêmes de chaque pièce et le jeu possible au montage. Diamètres de 1 à 180 mm.</p>
     </div>
     <noscript><p class="note">Le calcul a besoin de JavaScript. L’atelier renseigne aussi par téléphone au +41 32 000 00 00.</p></noscript>
     <form id="iso286" class="ajust-outil" hidden novalidate>
       <div class="ajust-reg">
         <div class="champ"><label for="dia">Diamètre nominal, en mm</label>
-          <div class="duo"><input id="dia-c" type="range" min="4" max="120" step="1" value="35" aria-label="Diamètre nominal, curseur"><input id="dia" type="text" inputmode="decimal" value="35" autocomplete="off" aria-describedby="dia-e"></div>
+          <div class="duo"><input id="dia-c" type="range" min="1" max="180" step="1" value="35" aria-label="Diamètre nominal, curseur"><input id="dia" type="text" inputmode="decimal" value="35" autocomplete="off" aria-describedby="dia-e"></div>
           <p class="erreur" id="dia-e"></p></div>
         <fieldset class="choix ligne"><legend>Arbre</legend>
-          <label><input type="radio" name="arbre" value="g6" checked><span><b>g6</b> tourne librement</span></label>
-          <label><input type="radio" name="arbre" value="h6"><span><b>h6</b> coulisse à la main</span></label>
+          <label><input type="radio" name="arbre" value="g6" checked><span><b>g6</b> glisse et tourne, jeu faible</span></label>
+          <label><input type="radio" name="arbre" value="h6"><span><b>h6</b> se monte à la main</span></label>
           <label><input type="radio" name="arbre" value="k6"><span><b>k6</b> se monte au maillet</span></label>
           <label><input type="radio" name="arbre" value="p6"><span><b>p6</b> se monte à la presse</span></label>
         </fieldset>
       </div>
       <div class="schema" id="schema" role="img" aria-labelledby="aju-dit"></div>
       <div class="ajust-res" aria-live="polite">
-        <p id="aju-dit" class="dit"></p>
+        <div><p id="aju-dit" class="dit"></p><button type="button" class="simple" id="reporter"></button><p class="aide" id="reporter-non" hidden>Le plan de l’axe reçoit les portées entières, de Ø 12 à 60 mm.</p></div>
         <table><caption class="sr">Cotes limites en millimètres</caption>
           <thead><tr><th scope="col">Cotes limites</th><th scope="col">Mini</th><th scope="col">Maxi</th></tr></thead>
           <tbody><tr><th scope="row">Alésage H7</th><td id="r-al-i"></td><td id="r-al-s"></td></tr><tr><th scope="row">Arbre <span id="r-ar"></span></th><td id="r-ar-i"></td><td id="r-ar-s"></td></tr></tbody>
@@ -156,10 +167,11 @@
     <table class="t-parc">
       <thead><tr><th scope="col">Nombre</th><th scope="col">Machine</th><th scope="col">Travaux</th><th scope="col">Capacité</th></tr></thead>
       <tbody>
-        <tr><td>8</td><th scope="row">Tours à poupée mobile</th><td>Axes, bagues et décolletage en barre</td><td>Barre de Ø 0,5 à 65 mm</td></tr>
+        <tr><td>5</td><th scope="row">Tours à poupée mobile</th><td>Axes et petites pièces décolletés en barre</td><td>Barre de Ø 1 à 32 mm</td></tr>
+        <tr><td>3</td><th scope="row">Centres de tournage-fraisage</th><td>Axes à collet, bagues et buses, reprise comprise</td><td>Mandrin jusqu’à Ø 250 mm</td></tr>
         <tr><td>6</td><th scope="row">Centres d’usinage 5 axes</th><td>Géométries complexes en une seule prise</td><td>Courses 800 × 600 × 550 mm</td></tr>
-        <tr><td>5</td><th scope="row">Centres de fraisage 3 axes</th><td>Blocs, plaques et corps mécaniques</td><td>Rugosité jusqu’à Ra 0,4</td></tr>
-        <tr><td>3</td><th scope="row">Rectifieuses cylindriques</th><td>Portées et cotes serrées</td><td>Pièces jusqu’à Ø 320 mm</td></tr>
+        <tr><td>5</td><th scope="row">Centres de fraisage 3 axes</th><td>Blocs, plaques et corps mécaniques</td><td>Courses 1000 × 500 × 500 mm</td></tr>
+        <tr><td>3</td><th scope="row">Rectifieuses cylindriques</th><td>Portées ajustées, jusqu’à Ra 0,2</td><td>Pièces jusqu’à Ø 320 mm</td></tr>
         <tr><td>2</td><th scope="row">Machines à mesurer 3D</th><td>Contrôle du premier article et des séries</td><td>Salle à 20 °C, ± 1 °C</td></tr>
       </tbody>
     </table>
@@ -180,11 +192,11 @@
       <p>Le numéro de lot relie la pièce livrée à la barre dont elle est issue. Sur demande, le dossier de contrôle est archivé dix ans.</p>
     </div>
     <div class="rapport">
-      <div class="rapport-tete"><p><b>Rapport de mesure</b>, extrait d’exemple</p><p>Axe épaulé, inox 316L</p><p>Pièce 3 sur 5</p></div>
+      <div class="rapport-tete"><p><b>Rapport de mesure</b>, extrait d’exemple</p><p>Axe épaulé, inox 316L, pièce 3 sur 5</p><p><a href="#piece=axe-190-78-35-14-g6-inox-50">Voir ces cotes sur le plan</a></p></div>
       <div class="defile" data-defile tabindex="0" role="region" aria-label="Rapport de mesure">
       <table>
         <thead><tr><th scope="col">Caractéristique</th><th scope="col">Nominal</th><th scope="col">Tolérance</th><th scope="col">Mesuré</th><th scope="col">Place dans la tolérance</th></tr></thead>
-        <tbody><tr><th scope="row">Diamètre de la portée</th><td>35 g6</td><td>−0,009<br>−0,025</td><td>34,981</td><td><span class="jauge" style="--p:37.5%"></span></td></tr><tr><th scope="row">Diamètre du bout d’arbre</th><td>28 h6</td><td>0<br>−0,013</td><td>27,994</td><td><span class="jauge" style="--p:53.8%"></span></td></tr><tr><th scope="row">Diamètre du collet</th><td>78</td><td>± 0,1</td><td>78,02</td><td><span class="jauge" style="--p:60%"></span></td></tr><tr><th scope="row">Longueur totale</th><td>190</td><td>± 0,1</td><td>189,97</td><td><span class="jauge" style="--p:35%"></span></td></tr><tr><th scope="row">Épaisseur du collet</th><td>14</td><td>± 0,05</td><td>14,012</td><td><span class="jauge" style="--p:62%"></span></td></tr><tr><th scope="row">Battement du collet</th><td>–</td><td>0,02 maxi</td><td>0,007</td><td><span class="jauge" style="--p:35%"></span></td></tr><tr><th scope="row">Rugosité de la portée</th><td>–</td><td>Ra 0,8 maxi</td><td>Ra 0,41</td><td><span class="jauge" style="--p:51.3%"></span></td></tr></tbody>
+        <tbody><tr><th scope="row">Diamètre de la portée</th><td>35 g6</td><td>−0,009<br>−0,025</td><td>34,981</td><td><span class="jauge" style="--p:37.5%"></span></td></tr><tr><th scope="row">Diamètre du bout d’arbre</th><td>28 h6</td><td>0<br>−0,013</td><td>27,994</td><td><span class="jauge" style="--p:53.8%"></span></td></tr><tr><th scope="row">Diamètre du collet</th><td>78</td><td>± 0,3</td><td>78,06</td><td><span class="jauge" style="--p:60%"></span></td></tr><tr><th scope="row">Longueur totale</th><td>190</td><td>± 0,5</td><td>189,87</td><td><span class="jauge" style="--p:37%"></span></td></tr><tr><th scope="row">Épaisseur du collet</th><td>14</td><td>± 0,2</td><td>14,05</td><td><span class="jauge" style="--p:62.5%"></span></td></tr><tr><th scope="row">Battement du collet</th><td>–</td><td>0,02 maxi</td><td>0,007</td><td><span class="jauge" style="--p:35%"></span></td></tr><tr><th scope="row">Rugosité de la portée</th><td>–</td><td>Ra 0,8 maxi</td><td>Ra 0,41</td><td><span class="jauge" style="--p:51.3%"></span></td></tr></tbody>
       </table></div>
       <figure class="rond">
         <svg viewBox="-20 -20 280 280" role="img" aria-label="Tracé de circularité de la portée : écart de 2,1 microns pour 4 admis">
@@ -193,7 +205,7 @@
           <g fill="none" stroke="#15181C" stroke-width="1.4"><circle cx="120" cy="120" r="132"/><circle cx="120" cy="120" r="44"/></g>
           <path d="M225.2 120.0L220.6 124.4L215.9 128.4L212.9 132.2L211.5 136.1L209.8 139.9L206.4 143.1L202.2 145.9L199.0 148.7L196.9 151.8L194.6 154.8L191.5 157.2L188.5 159.5L186.4 162.3L184.7 165.3L182.0 167.6L178.1 168.8L174.4 169.8L172.3 172.3L171.9 176.6L171.5 181.4L170.4 185.6L168.7 189.5L166.9 193.7L164.7 197.5L161.5 199.7L157.3 199.9L153.1 199.8L149.6 201.2L146.4 203.8L142.9 205.6L139.0 205.7L135.0 205.1L131.2 205.3L127.5 206.1L123.8 206.2L120.0 205.1L116.3 204.2L112.6 204.4L108.9 204.6L105.4 202.9L102.5 199.1L99.8 195.2L96.9 193.3L93.4 193.2L89.6 193.5L85.8 193.4L81.7 193.6L77.0 194.6L72.2 195.1L68.4 193.7L65.8 190.6L63.4 187.5L59.9 185.6L55.7 184.3L52.0 182.3L49.4 179.2L47.1 175.9L44.0 173.2L40.6 170.6L38.0 167.3L36.1 163.7L33.7 160.3L30.0 157.3L26.3 154.1L24.9 150.0L25.8 145.2L27.2 140.6L27.3 136.3L26.3 132.3L25.2 128.3L24.1 124.2L22.0 120.0L18.6 115.6L15.6 110.9L14.9 106.2L16.3 101.7L17.8 97.3L18.1 92.7L18.0 87.9L19.4 83.4L22.2 79.5L25.2 75.8L27.7 71.9L30.4 68.3L34.3 65.4L38.9 63.2L42.6 60.6L45.2 57.2L48.0 54.1L52.7 52.7L59.0 53.4L65.3 54.9L70.9 56.0L76.0 57.1L80.9 58.7L85.4 60.1L88.8 60.1L91.2 58.3L93.6 56.4L96.7 56.0L100.1 57.0L103.2 57.3L105.8 56.0L108.4 54.0L111.2 53.0L114.1 52.7L117.0 51.7L120.0 49.7L123.1 48.0L126.3 47.5L129.6 47.1L133.2 45.1L137.5 41.0L142.2 37.1L146.7 35.4L150.6 35.8L154.4 36.8L158.3 37.8L162.0 39.4L165.0 42.0L168.0 44.6L172.0 45.7L177.2 45.5L182.4 45.7L186.4 47.5L189.6 50.4L193.1 53.0L197.6 54.9L202.0 57.1L205.4 60.2L208.1 63.9L211.2 67.4L214.6 70.7L217.1 74.7L217.8 79.5L218.1 84.3L220.1 88.5L223.8 92.2L227.6 96.2L229.4 100.7L229.5 105.6L229.0 110.5L227.9 115.3Z" fill="none" stroke="#D24600" stroke-width="2.4" stroke-linejoin="round"/>
         </svg>
-        <figcaption>Circularité de la portée, très agrandie. Écart relevé : 2,1 µm. Tolérance : 4 µm, entre les deux cercles noirs.</figcaption>
+        <figcaption>Circularité de la portée, relevée en plus des cotes du plan et très agrandie. Écart : 2,1 µm. Limite suivie par l’atelier : 4 µm, entre les deux cercles noirs.</figcaption>
       </figure>
     </div>
   </div>
@@ -201,9 +213,33 @@
 
 <section class="devis" id="devis" aria-labelledby="t-dev">
   <div class="large">
-    <div class="devis-gauche">
+    <div class="devis-tete">
       <h2 id="t-dev">Demander un devis</h2>
       <p>Une tolérance élargie ou une reprise évitée suffit souvent à baisser le prix. Le bureau d’études le signale avant de chiffrer.</p>
+    </div>
+    <div class="avant">
+      <div class="delais" id="delais">
+        <h3>Délais indicatifs, dès la commande</h3>
+        <table>
+          <thead><tr><th scope="col">Quantité</th><th scope="col">Déroulement, en semaines</th><th scope="col">Livraison</th></tr></thead>
+          <tbody>
+            <tr data-max="10"><th scope="row">1 à 10 pièces</th><td><span class="etapes"><i class="e1" style="--n:1"></i><i class="e2" style="--n:1"></i><i class="e3" style="--n:1"></i></span></td><td>3 semaines</td></tr>
+            <tr data-max="500" class="actif"><th scope="row">11 à 500</th><td><span class="etapes"><i class="e1" style="--n:1"></i><i class="e2" style="--n:2"></i><i class="e3" style="--n:1"></i></span></td><td>4 semaines</td></tr>
+            <tr data-max="5000"><th scope="row">501 à 5’000</th><td><span class="etapes"><i class="e1" style="--n:1"></i><i class="e2" style="--n:4"></i><i class="e3" style="--n:1"></i></span></td><td>6 semaines</td></tr>
+            <tr data-max="50000"><th scope="row">5’001 à 50’000</th><td><span class="etapes"><i class="e1" style="--n:1"></i><i class="e2" style="--n:6"></i><i class="e3" style="--n:1"></i></span></td><td>8 semaines</td></tr>
+          </tbody>
+        </table>
+        <ul class="legende"><li><i class="e1"></i>Matière et programme</li><li><i class="e2"></i>Usinage</li><li><i class="e3"></i>Contrôle et envoi</li></ul>
+        <p class="delai-dit" id="delai-dit"></p>
+      </div>
+      <dl class="fournir">
+        <div><dt>Le plan</dt><dd>Un fichier STEP pour les formes, un PDF pour les tolérances. Le plan dessiné sur cette page suffit pour une première estimation.</dd></div>
+        <div><dt>Les quantités</dt><dd>La série à lancer et le besoin annuel. Plusieurs quantités peuvent figurer dans la même offre.</dd></div>
+        <div><dt>Les cotes qui comptent</dt><dd>Sans indication, la tolérance générale ISO 2768-m s’applique : ± 0,3 mm entre 30 et 120 mm.</dd></div>
+        <div><dt>Les documents</dt><dd>Certificat matière 3.1 selon EN 10204 et rapports de mesure, à demander avant la commande.</dd></div>
+      </dl>
+    </div>
+    <div class="devis-gauche">
       <div class="jointe" id="jointe" hidden><p><b>Pièce jointe à la demande</b></p><div id="mini"></div><p id="jointe-txt"></p><a href="#piece">Changer la pièce</a></div>
       <p class="tel">Par téléphone, du lundi au vendredi de 7 h à 17 h : <b>+41 32 000 00 00</b></p>
     </div>
@@ -212,9 +248,11 @@
       <div class="champ"><label for="f-soc">Société <small>(facultatif)</small></label><input id="f-soc" name="societe" autocomplete="organization"></div>
       <div class="champ"><label for="f-mail">Courriel</label><input id="f-mail" name="courriel" type="email" autocomplete="email" required aria-describedby="f-mail-e"><p class="erreur" id="f-mail-e"></p></div>
       <div class="champ"><label for="f-tel">Téléphone <small>(facultatif)</small></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-tel-e"><p class="erreur" id="f-tel-e"></p></div>
-      <div class="champ"><label for="f-tol">Tolérance la plus serrée</label><select id="f-tol" name="tolerance"><option>Tolérances générales ISO 2768-m</option><option>± 0,05 mm</option><option>± 0,01 mm</option><option>± 0,002 mm</option><option>À définir ensemble</option></select></div>
+      <div class="champ"><label for="f-tol">Tolérance la plus serrée</label><select id="f-tol" name="tolerance"><option>Selon le plan</option><option>Tolérances générales ISO 2768-m</option><option>± 0,05 mm</option><option>± 0,01 mm</option><option>± 0,002 mm</option><option>À définir ensemble</option></select></div>
       <div class="champ"><label for="f-sem">Livraison souhaitée</label><select id="f-sem" name="semaine"><option>À convenir</option></select></div>
-      <div class="champ entier"><label for="f-msg">Fonction de la pièce, traitement, documents attendus <small>(facultatif)</small></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+      <div class="champ entier"><label for="f-qtes">Autres quantités à chiffrer <small>(facultatif)</small></label><input id="f-qtes" name="quantites" autocomplete="off" maxlength="80" aria-describedby="f-qtes-a"><p class="aide" id="f-qtes-a">Par exemple 200 et 1’000 pièces.</p></div>
+      <fieldset class="cases entier"><legend>Documents à livrer avec les pièces</legend><label class="case"><input type="checkbox" name="documents" value="certificat matière 3.1"><span>Certificat matière 3.1</span></label><label class="case"><input type="checkbox" name="documents" value="rapport du premier article"><span>Rapport du premier article</span></label><label class="case"><input type="checkbox" name="documents" value="rapport de mesure du lot"><span>Rapport de mesure du lot</span></label></fieldset>
+      <div class="champ entier"><label for="f-msg">Fonction de la pièce, traitement <small>(facultatif)</small></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
       <label class="case entier"><input type="checkbox" id="f-piece" checked><span>Joindre la pièce dessinée plus haut</span></label>
       <div class="entier envoi"><button class="bouton" type="submit">Voir le récapitulatif</button><p>Démonstration : rien n’est envoyé.</p></div>
     </form>
@@ -222,6 +260,10 @@
   </div>
 </section>
 </main>
+<dialog class="grand" id="grand" aria-label="Plan en grand">
+  <p class="grand-tete"><button class="bouton" type="button" id="fermer">Fermer le plan</button></p>
+  <div class="grand-plan" id="grand-plan" data-defile tabindex="0" role="region" aria-label="Plan A4"></div>
+</dialog>
 <footer class="pied">
   <div class="large">
     <p class="pied-nom"><b>OSTRANE</b> Précision SA</p>
@@ -230,5 +272,6 @@
     <p>Site de démonstration : entreprise, coordonnées et chiffres fictifs. Réalisé par <a href="https://wahl-bi-consulting.ch">Wahl BI Consulting</a>. <a href="/mentions-legales.html">Mentions légales</a></p>
   </div>
 </footer>
+<div class="papier" id="papier" aria-hidden="true"></div>
 </body>
 </html>
