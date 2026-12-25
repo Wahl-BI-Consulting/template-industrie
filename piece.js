@@ -80,7 +80,7 @@ export function piece(forme, k) {
       reperes: [{ z: zj / 2, r: D / 2, t: D, h: 0.14 }],
     };
   }
-  const { D, col, s } = k, ap = SURPLATS.find((x) => x >= D * 1.2) / 2, ri = Math.round(D * 0.68) / 2, re = Math.round(D * 0.88) / 2, za = Math.round(L * 0.24), zh0 = Math.round(L * 0.4), zh1 = Math.round(L * 0.53), t0 = Math.round(L * 0.5), t1 = Math.round(L * 0.56), ze = Math.round(L * 0.62);
+  const { D, col, s } = k, ap = SURPLATS.find((x) => x >= D * 1.2) / 2, ri = Math.round(D * 0.68) / 2, re = Math.round(D * 0.88) / 2, za = Math.round(L * 0.24), zh0 = Math.round(L * 0.4), zh1 = Math.max(Math.round(L * 0.53), zh0 + Math.ceil(0.1786 * ap + 2)), t0 = Math.round(L * 0.5), t1 = Math.round(L * 0.56), ze = Math.max(Math.round(L * 0.62), zh1 + 4); // le six pans garde 2 mm de plat entre ses deux chanfreins
   const rb = s / 2 + 3.5, r15 = ap / Math.cos(TAU / 24), r30 = ap / Math.cos(TAU / 12);
   // Profil tourné (0), ou section passant par l'hexagone au rayon donné.
   const trace = (rh) => {
