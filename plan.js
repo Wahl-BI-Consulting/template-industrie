@@ -21,7 +21,7 @@ const groupe = (o, s) => `<g class="d${o.vif ? " vif" : ""}">${s}</g>`;
 
 // Cote horizontale à la hauteur y, lignes d'attache depuis y1 et y2 ; le texte sort à droite (ou à gauche) s'il ne tient pas.
 function coteH(x1, x2, y, y1, y2, t, o = {}) {
-  const e = x2 - x1, W = lt(t, o.e), dedans = e >= 7.5, tient = W <= e - (dedans ? 0.8 : 0.4), g = o.sens === -1, att = (x, a) => li(x, a + Math.sign(y - a) * 0.8, x, y + Math.sign(y - a) * 1.4);
+  const e = x2 - x1, W = lt(t, o.e), dedans = e >= 7.5, tient = W <= e - (dedans ? 0.8 : 0.1), g = o.sens === -1, att = (x, a) => li(x, a + Math.sign(y - a) * 0.8, x, y + Math.sign(y - a) * 1.4);
   const a = tient ? (dedans ? x1 : x1 - 5) : g ? x1 - (dedans ? 0 : 4) - W - 1.5 : dedans ? x1 : x1 - 5, b = tient ? (dedans ? x2 : x2 + 5) : g ? (dedans ? x2 : x2 + 5) : x2 + (dedans ? 0 : 4) + W + 1.5;
   return groupe(o, att(x1, y1) + att(x2, y2) + li(a, y, b, y) + fleche(x1, y, dedans ? Math.PI : 0) + fleche(x2, y, dedans ? 0 : Math.PI) + mot(tient ? (x1 + x2) / 2 : g ? a + W / 2 : b - W / 2, y - 1.1, t, o.e));
 }
