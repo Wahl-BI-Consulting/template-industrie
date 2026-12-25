@@ -4,6 +4,8 @@ import { dessin, feuille, contourDXF } from "./plan.js";
 import { ajustement } from "./normes.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// Au retour arrière, le navigateur ne remet pas d'anciens réglages sous un calcul remis à neuf
+for (const c of document.querySelectorAll("form, input:not([autocomplete])")) c.autocomplete = "off";
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const nb = (x, d = 0) => { const [e, f] = Math.abs(x).toFixed(d).split("."); return (x < 0 ? "−" : "") + e.replace(/\B(?=(\d{3})+$)/g, "’") + (f ? "," + f : ""); };
 const masse = (g) => (g < 999.5 ? nb(g, g < 10 ? 2 : g < 100 ? 1 : 0) + " g" : nb(g / 1000, g < 1e5 ? 2 : 0) + " kg");
