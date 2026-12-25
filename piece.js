@@ -10,10 +10,11 @@ export const MATIERES = {
 };
 
 class Profil {
-  constructor(z, r) { this.p = [z, r]; this.seg = []; }
+  constructor(z, r) { this.p = [z, r]; this.seg = []; this.seg.conges = []; } // conges : vrais arcs, pour le fichier DXF
   l(z, r, o) { this.seg.push({ a: this.p, b: [z, r], ...o }); this.p = [z, r]; return this; }
   // Congé concave de centre (zc, rc), de l'angle a0 à a1 : la normale vise le centre.
   conge(zc, rc, R, a0, a1, n = 5) {
+    this.seg.conges.push([zc, rc, R, a0, a1]);
     for (let i = 1; i <= n; i++) {
       const t0 = a0 + ((a1 - a0) * (i - 1)) / n, t1 = a0 + ((a1 - a0) * i) / n;
       this.l(zc + R * Math.cos(t1), rc + R * Math.sin(t1), { na: [-Math.cos(t0), -Math.sin(t0)], nb: [-Math.cos(t1), -Math.sin(t1)], arc: 1 });
@@ -202,7 +203,7 @@ function maillage(p) {
       const lig = (f, ao) => ({ pts: pts.map(({ a, b }) => [zc + a, Math.sqrt(r * r - b * b) * (1 - f) + (r - pr) * f, b]), nor: N, tan: T2, ao });
       paroi(tc, [lig(0, 0.8), lig(1, 0.38)]);
       const plat = (f, ao) => ({ pts: pts.map(({ a, b }) => [zc + a * f, r - pr, b * f]), nor: () => [0, 1, 0], tan: () => [1, 0, 0], ao });
-      paroi(tc, [plat(1, 0.42), plat(0.7, 0.62), plat(0.001, 0.66)], 2);
+      paroi(tc, [plat(1, 0.16), plat(0.72, 0.34), plat(0.001, 0.38)], 2);
     } else bande(a, b, seg.na || n, seg.nb || n);
   }
   for (const { z1, z2, Rc, h } of p.percees || []) for (let i = 0; i < 8; i++) {
@@ -240,12 +241,12 @@ float h1(float x){return fract(sin(x*127.1)*43758.5453);}
 float br(float x){float i=floor(x),f=fract(x);return mix(h1(i),h1(i+1.),f*f*(3.-2.*f));}
 float boite(vec3 d,vec3 c,vec3 u,vec2 t,float b){vec3 v=cross(c,u);float k=dot(d,c);if(k<.02)return 0.;vec2 q=abs(vec2(dot(d,u),dot(d,v))/k)-t;vec2 e=smoothstep(vec2(b),vec2(-b),q);return e.x*e.y;}
 vec3 env(vec3 d,float b){
- float y=d.y;vec3 c=mix(vec3(.13,.14,.16),vec3(.5,.54,.6),smoothstep(-.05-b,1.,y));
- c=mix(c,vec3(.42,.43,.44),smoothstep(-.1+b,-.8-b,y));
- c*=1.-.86*exp(-pow((y+.02)/(.22+b),2.));
- c+=vec3(3.7,3.75,3.9)*boite(d,normalize(vec3(-.25,.9,.38)),normalize(vec3(1.,.28,0.)),vec2(1.15,.26),.05+b);
+ float y=d.y;vec3 c=mix(vec3(.05,.055,.07),vec3(.4,.44,.5),smoothstep(-.05-b,1.,y));
+ c=mix(c,vec3(.34,.35,.37),smoothstep(-.12+b,-.75-b,y));
+ c*=1.-.93*exp(-pow((y+.04)/(.26+b),2.));
+ c+=vec3(4.6,4.66,4.8)*boite(d,normalize(vec3(-.25,.9,.38)),normalize(vec3(1.,.28,0.)),vec2(1.15,.26),.05+b);
  c+=vec3(1.7,1.76,1.9)*boite(d,normalize(vec3(-.95,.12,.35)),normalize(vec3(.35,0.,.95)),vec2(.14,.95),.04+b);
- c+=vec3(2.3,2.32,2.4)*boite(d,normalize(vec3(.88,.42,.5)),normalize(vec3(-.5,0.,.88)),vec2(.09,.8),.03+b);
+ c+=vec3(3.4,3.45,3.6)*boite(d,normalize(vec3(.88,.42,.5)),normalize(vec3(-.5,0.,.88)),vec2(.09,.8),.03+b);
  c+=vec3(2.1,2.15,2.3)*boite(d,normalize(vec3(.8,-.02,-.6)),normalize(vec3(.6,0.,.8)),vec2(.13,.75),.05+b);
  c+=vec3(1.5,.46,.08)*boite(d,normalize(vec3(.75,-.28,.42)),normalize(vec3(-.42,0.,.75)),vec2(.42,.09),.06+b);
  return c;}
@@ -264,13 +265,13 @@ void main(){
  c/=w;float nv=max(dot(n,E),0.);vec3 F=f0+(1.-f0)*pow(1.-nv,5.)*.75;
  float ao=G.x;vec3 oc=mix(vec3(ao*ao),vec3(1.),ao*.35);
  c=c*F*oc*(1.+st*.22)+f0*.035*ao;c=pow(ton(c),vec3(.4545));
- o=vec4(mix(c,c*c*(3.-2.*c),.55),1.);}`;
+ o=vec4(mix(c,c*c*(3.-2.*c),.75),1.);}`;
 const VSO = `#version 300 es
 in vec2 q;uniform mat4 VP;uniform float sol;out vec3 P;void main(){P=vec3(q.x*4.,sol,q.y*4.);gl_Position=VP*vec4(P,1.);}`;
 const FSO = `#version 300 es
 precision highp float;in vec3 P;uniform vec4 b[16];out vec4 o;
 void main(){float s=0.;for(int i=0;i<16;i++){vec3 d=b[i].xyz-P;float l=dot(d,d);s+=d.y/sqrt(l)*b[i].w/l;}
- float a=(1.-exp(-1.15*s))*.62*smoothstep(3.6,1.6,length(P.xz));o=vec4(vec3(.05,.06,.075)*a,a);}`;
+ float a=(1.-exp(-1.9*s))*.72*smoothstep(3.8,1.5,length(P.xz));o=vec4(vec3(.05,.06,.075)*a,a);}`;
 
 const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; };
 const rot = (y, x, z, s) => { // Rz·Rx·Ry·Rx(s), rangé par colonnes
@@ -302,7 +303,7 @@ export function vue3D(canvas, opt = {}) {
     VP = mul(proj, vue); R = rot(v.yaw, v.pitch, v.roulis, v.tour);
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const boules = new Float32Array(64), pas = P.L / 16; for (let i = 0; i < 16; i++) { const x = (i + 0.5) * pas - P.L / 2, rr = M.ext[Math.min(M.NZ - 1, ((i + 0.5) / 16) * M.NZ | 0)] * ech; boules.set([R[0] * x * ech, R[3] * x * ech, R[6] * x * ech, rr * pas * ech * 0.62], i * 4); }
-    gl.disable(gl.DEPTH_TEST); gl.useProgram(O); gl.uniformMatrix4fv(U(O, "VP"), false, VP); gl.uniform1f(U(O, "sol"), -1.02); gl.uniform4fv(U(O, "b"), boules); gl.bindVertexArray(vaoSol); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disable(gl.DEPTH_TEST); gl.useProgram(O); gl.uniformMatrix4fv(U(O, "VP"), false, VP); gl.uniform1f(U(O, "sol"), -0.9); gl.uniform4fv(U(O, "b"), boules); gl.bindVertexArray(vaoSol); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     const m = MATIERES[v.mat]; gl.enable(gl.DEPTH_TEST); gl.useProgram(A); gl.uniformMatrix4fv(U(A, "VP"), false, VP); gl.uniformMatrix3fv(U(A, "R"), true, new Float32Array(R)); gl.uniform1f(U(A, "S"), ech); gl.uniform3fv(U(A, "cam"), cam); gl.uniform3fv(U(A, "f0"), m.f0); gl.uniform1f(U(A, "rug"), m.rug); gl.uniform1f(U(A, "coupe"), v.coupe ? 1 : 0); gl.uniform1f(U(A, "c0"), P.coupe0);
     gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, v.coupe ? M.I.length : M.nPiece, gl.UNSIGNED_INT, 0);
   };

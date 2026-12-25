@@ -1,6 +1,6 @@
 import "./menu.js";
 import { MATIERES, piece, volume, vue3D } from "./piece.js";
-import { dessin, feuille } from "./plan.js";
+import { dessin, feuille, contourDXF } from "./plan.js";
 import { ajustement } from "./normes.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -88,10 +88,9 @@ const dit = $("#emporte"), papier = $("#papier"), dire = (t) => { dit.textConten
 document.body.classList.add("imprimable"); document.head.append(Object.assign(document.createElement("style"), { textContent: "@page{size:A4 landscape;margin:0}" }));
 addEventListener("beforeprint", () => (papier.innerHTML = a4())); addEventListener("afterprint", () => papier.replaceChildren());
 $("#imprimer").addEventListener("click", () => { papier.innerHTML = a4(); print(); });
-$("#svg").addEventListener("click", () => {
-  const u = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + a4()], { type: "image/svg+xml" })), l = Object.assign(document.createElement("a"), { href: u, download: `ostrane-${reference()}.svg` });
-  l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); dire("Plan enregistré au format A4, à l’échelle.");
-});
+const enregistrer = (texte, type, ext, mot) => { const u = URL.createObjectURL(new Blob([texte], { type })); Object.assign(document.createElement("a"), { href: u, download: `ostrane-${reference()}.${ext}` }).click(); setTimeout(() => URL.revokeObjectURL(u), 4000); dire(mot); };
+$("#svg").addEventListener("click", () => enregistrer('<?xml version="1.0" encoding="UTF-8"?>\n' + a4(), "image/svg+xml", "svg", "Plan enregistré au format A4, à l’échelle."));
+$("#dxf").addEventListener("click", () => enregistrer(contourDXF(P), "image/vnd.dxf", "dxf", "Contour enregistré à l’échelle 1:1, en millimètres."));
 const ancre = () => `#piece=${etat.forme}-${FORMES[etat.forme].cotes.map(([c]) => etat.k[etat.forme][c]).join("-")}-${classe() || "libre"}-${etat.mat}-${etat.qte}`;
 $("#lien").addEventListener("click", async () => {
   history.replaceState(null, "", ancre()); const champ = $("#lien-texte"); let ok = true; try { await navigator.clipboard.writeText(location.href); } catch { ok = false; }
@@ -128,9 +127,9 @@ function reperer() {
 image.lentes = 0;
 function image(t) {
   boucle = 0; if (!hero) return; const pas = t - av, dt = Math.min(0.05, pas / 1000 || 0); av = t;
-  // Machine lente : le rendu s'allège avant de ralentir la page
+  // Machine lente : le rendu s'allège, puis la rotation s'arrête et la page reste fluide
   if (pas > 75 && pas < 900) image.lentes++; else if (image.lentes) image.lentes--;
-  if (image.lentes > 5 && hero.finesse > 0.45) { image.lentes = 0; hero.finesse *= 0.7; iso.finesse *= 0.7; }
+  if (image.lentes > 5) { image.lentes = 0; if (hero.finesse > 0.6) { hero.finesse *= 0.7; iso.finesse *= 0.7; } else if (!pause) { hero.finesse = iso.finesse = 0.8; regler(true); } }
   if (!pause) for (const v of [hero, iso]) v.tour += dt * 0.32;
   if (vues.has(scene)) { hero.dessiner(); reperer(); } if (vues.has($(".iso"))) iso.dessiner();
   if (!pause && vues.size && !document.hidden) boucle = requestAnimationFrame(image);
@@ -140,7 +139,7 @@ function sans3D() { hero = iso = null; scene.classList.remove("vive"); scene.rem
 outil.hidden = false; $("#jointe").hidden = false;
 hero = vue3D($("#vue"), { ...POSE, large: 1.5, perdu: sans3D }); iso = hero && vue3D($("#iso"), { yaw: -0.62, pitch: 0.34, roulis: 0.1, large: 0.92, perdu: sans3D });
 if (iso) {
-  scene.classList.add("vive"); scene.tabIndex = 0; $(".scene-actions").hidden = false; cadrer(); iso.taille = 1.78; hero.tour = iso.tour = 0.75;
+  scene.classList.add("vive"); scene.tabIndex = 0; $(".scene-actions").hidden = false; cadrer(); iso.taille = 1.78; hero.tour = iso.tour = 3.15; // la rainure de clavette se présente au départ
   new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? vues.add(e.target) : vues.delete(e.target); av = performance.now(); demander(); }).observe(scene);
   new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? vues.add(e.target) : vues.delete(e.target); av = performance.now(); demander(); }).observe($(".iso"));
   document.addEventListener("visibilitychange", demander);

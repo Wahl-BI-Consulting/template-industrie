@@ -246,3 +246,19 @@ export function dessin(p, w, h, { cotes = true, vif = "", ajust = "" } = {}) {
   }
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cotes ? "Plan coté" : "Dessin"} : ${p.nom.toLowerCase()}, longueur ${Math.round(p.L)} mm">${o}</svg>`;
 }
+
+/* ---------- Contour à l'échelle 1:1, en millimètres : DXF R12, lu par les logiciels de CAO et de FAO ---------- */
+export function contourDXF(p) {
+  const o = [], n4 = (x) => +x.toFixed(4) + "", g = p.g, seg = p.segPlan || p.seg, ligne = (k, x1, y1, x2, y2) => o.push(0, "LINE", 8, k, 10, n4(x1), 20, n4(y1), 11, n4(x2), 21, n4(y2)), cercle = (k, x, y, r) => o.push(0, "CIRCLE", 8, k, 10, n4(x), 20, n4(y), 40, n4(r)), deg = (x) => n4((((x * 180) / Math.PI) % 360 + 360) % 360);
+  for (const e of [1, -1]) {
+    for (const { a, b, arc } of seg) if (!arc && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-6) ligne("CONTOUR", a[0], e * a[1], b[0], e * b[1]);
+    for (const [z, r, R, a0, a1] of seg.conges) o.push(0, "ARC", 8, "CONTOUR", 10, n4(z), 20, n4(e * r), 40, n4(R), 50, deg(e > 0 ? a0 : -a1), 51, deg(e > 0 ? a1 : -a0));
+  }
+  ligne("AXE", -5, 0, p.L + 5, 0);
+  // Vue de gauche, placée à droite de la vue de face
+  const x = p.L + 30 + p.Rmax, rond = (r) => cercle("VUE_GAUCHE", x, 0, r);
+  if (p.forme === "axe") { [g.D / 2, g.dg / 2].forEach(rond); for (let i = 0; i < 8; i++) cercle("VUE_GAUCHE", x + g.Rc * Math.cos((i * Math.PI) / 4), g.Rc * Math.sin((i * Math.PI) / 4), g.h); }
+  else if (p.forme === "bague") { [g.D / 2, g.d / 2].forEach(rond); cercle("TROUS", g.zm, 0, g.h); }
+  else { [g.D / 2, g.ri, g.col / 2].forEach(rond); for (let i = 0; i < 6; i++) { const s = (j) => [x + g.r30 * Math.sin((j * Math.PI) / 3), g.r30 * Math.cos((j * Math.PI) / 3)]; ligne("VUE_GAUCHE", ...s(i), ...s(i + 1)); } }
+  return [0, "SECTION", 2, "HEADER", 9, "$ACADVER", 1, "AC1009", 0, "ENDSEC", 0, "SECTION", 2, "ENTITIES", ...o, 0, "ENDSEC", 0, "EOF"].join("\r\n") + "\r\n";
+}
