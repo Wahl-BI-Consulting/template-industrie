@@ -134,11 +134,14 @@ export function tranches(seg) {
 
 const RAYONS = Array.from({ length: 56 }, (_, i) => { const y = 1 - (i + 0.5) / 56, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; });
 
-function maillage(p) {
+export function maillage(p) {
   const V = [], I = [], X = p.L / 2, tr = tranches(p.seg), NZ = 256, ext = new Float32Array(NZ), int = new Float32Array(NZ), T = p.L * 0.9;
   for (let i = 0; i < NZ; i++) { const z = ((i + 0.5) / NZ) * p.L, t = tr.find((t) => z >= t[0] && z <= t[1]); if (t) { const f = (z - t[0]) / (t[1] - t[0]); ext[i] = t[2] + (t[3] - t[2]) * f; int[i] = t[4] + (t[5] - t[4]) * f; } }
   // Part du ciel vue depuis un point du profil (occlusion ambiante de la pièce sur elle-même).
-  const jour = (z, r, nz, nr) => {
+  const connus = new Map(), jour = (z, r, nz, nr) => { // les huit trous se partagent le même calcul
+    const c = (((z * 50) | 0) * 1e5 + ((r * 50) | 0)) * 64 + Math.round(nz * 3 + 3) * 8 + Math.round(nr * 3 + 3); let d = connus.get(c); if (d === undefined) connus.set(c, (d = calculerJour(z, r, nz, nr))); return d;
+  };
+  const calculerJour = (z, r, nz, nr) => {
     let vu = 0; const tz = -nr, tr2 = nz;
     for (const [a, b, c] of RAYONS) {
       const dz = nz * b + tz * a, dy = nr * b + tr2 * a, dx = c; let libre = 1;
@@ -292,7 +295,7 @@ export function vue3D(canvas, opt = {}) {
   const vaoSol = gl.createVertexArray(), sb = gl.createBuffer(); gl.bindVertexArray(vaoSol); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); { const l = gl.getAttribLocation(O, "q"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); }
   let M, P, ech = 1, VP, R, W = 0, Hh = 0;
   const v = { yaw: opt.yaw ?? -0.62, pitch: opt.pitch ?? 0.3, roulis: opt.roulis ?? 0.16, tour: 0, mat: "inox", coupe: false, taille: 1, dx: 0, dy: 0, finesse: 1 };
-  v.charger = (p) => { P = p; M = maillage(p); ech = 2.3 / Math.hypot(p.L, p.Rmax * 2 * 0.95) / (1 + 0.42 * Math.min(1, (p.Rmax / p.L) * 1.1) ** 1.5); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, M.V, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, M.I, gl.DYNAMIC_DRAW); };
+  v.charger = (p, m) => { P = p; M = m; ech = 2.3 / Math.hypot(p.L, p.Rmax * 2 * 0.95) / (1 + 0.42 * Math.min(1, (p.Rmax / p.L) * 1.1) ** 1.5); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, M.V, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, M.I, gl.DYNAMIC_DRAW); };
   v.dessiner = () => {
     const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, r.width > 1600 ? 1.5 : 2) * v.finesse, w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h || !M) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } W = r.width; Hh = r.height;

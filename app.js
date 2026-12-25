@@ -1,5 +1,5 @@
 import "./menu.js";
-import { MATIERES, piece, volume, vue3D } from "./piece.js";
+import { MATIERES, piece, volume, maillage, vue3D } from "./piece.js";
 import { dessin, feuille, contourDXF } from "./plan.js";
 import { ajustement } from "./normes.js";
 
@@ -55,7 +55,13 @@ function maj() {
   for (const li of $$("#barres li")) { const x = MATIERES[li.dataset.m]; $("i", li).style.setProperty("--l", (x.rho / max) * 100 + "%"); $("strong", li).textContent = masse((V / 1000) * x.rho); }
   $("#mat-phrase").textContent = `À volume égal, la masse varie du simple au triple. Voici ce que pèse ${{ axe: "l’axe épaulé", bague: "la bague", buse: "la buse" }[etat.forme]} de ${k.L} mm dessiné${etat.forme === "axe" ? "" : "e"} plus haut.`;
   $("#jointe-txt").textContent = resume();
-  for (const v of [hero, iso]) if (v) { v.charger(P); v.mat = etat.mat; } if (hero) cadrer(); else if (prete) $(".secours").innerHTML = dessin(P, 900, 360, { cotes: false }); demander();
+  if (hero) { for (const v of [hero, iso]) v.mat = etat.mat; clearTimeout(attente3D); forme3D() === posee ? demander() : prete && cout > 20 ? (attente3D = setTimeout(poser, 110)) : poser(); }
+  else if (prete) $(".secours").innerHTML = dessin(P, 900, 360, { cotes: false });
+}
+// Le volume se remaille après le plan ; sur une machine lente, il attend la fin du geste
+let attente3D, cout = 0, posee; const forme3D = () => etat.forme + Object.values(etat.k[etat.forme]);
+function poser() {
+  if (!hero) return; const t = performance.now(), m = maillage(P); for (const v of [hero, iso]) v.charger(P, m); posee = forme3D(); cout = performance.now() - t; cadrer(); demander();
 }
 const resume = () => `${P.nom}, ${MATIERES[etat.mat].nom}, ${FORMES[etat.forme].cotes.map(([c, n]) => `${n.toLowerCase()} ${etat.k[etat.forme][c]} mm${classe() && c === FORMES[etat.forme].ajust[1] ? " " + classe() : ""}`).join(", ")}, ${infos.qte}`;
 // Feuille A4 dès que la place suffit à la lire, vue réduite sinon

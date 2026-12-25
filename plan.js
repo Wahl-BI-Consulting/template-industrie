@@ -58,11 +58,11 @@ const FEUILLES = {
       const g = p.g, { d, D, e, dg, dd, gd, gm, z1, z2, z3, R, Rf, Dp, Rc, h, bl, pr, tp, n9, lc, pk, cD } = g, L = p.L, X = (z) => ox + z * s, Y = (r) => yc - r * s, tr = tranches(p.seg), fin = s >= 1; let o = "";
       // Vue de face
       o += po(contour(tr, X, Y), "t", 1); const ar = (z, r, h = r) => li(X(z), Y(h), X(z), Y(-r), "t");
-      o += ar(z1, D / 2 - 1, dg / 2 + R) + ar(z2, D / 2 - 1, d / 2 + R) + ar(z3, d / 2 - 1) + ar(L - 5 - gm, dd / 2) + ar(L - 5, dd / 2); if (fin) o += ar(1, dg / 2) + ar(z1 + 1, D / 2, 0) + ar(z2 - 1, D / 2, 0) + ar(z3 - 1, d / 2) + ar(L - 1, dd / 2);
       o += `<rect class="t" x="${v(X(z2 + pk))}" y="${v(Y(bl / 2))}" width="${v(lc * s)}" height="${v(bl * s)}" rx="${v((bl / 2) * s)}"/>`;
       // Coupe locale d'un trou du collet
       const tt = Rc + h, tb = Rc - h, ra = dg / 2 + R, rc = d / 2 + R, fond = Math.max(dg * 0.18, dg / 2 - 3.5 / s), c2 = 2 * fond - (ra + rc) / 2, P = (a) => a.map(([z, q]) => [X(z), Y(q)]);
-      const vague = Array.from({ length: 15 }, (_, i) => { const f = i / 14, q = i % 14 ? 0.35 * Math.sin(i * 2.1) : 0; return [X(z1 + e * f), Y((1 - f) ** 2 * ra + 2 * f * (1 - f) * c2 + f * f * rc) + q]; });
+      const creuse = (f) => (1 - f) ** 2 * ra + 2 * f * (1 - f) * c2 + f * f * rc, vague = Array.from({ length: 15 }, (_, i) => [X(z1 + (e * i) / 14), Y(creuse(i / 14)) + (i % 14 ? 0.35 * Math.sin(i * 2.1) : 0)]);
+      o += ar(z1, D / 2 - 1, dg / 2 + R) + ar(z2, D / 2 - 1, d / 2 + R) + ar(z3, d / 2 - 1) + ar(L - 5 - gm, dd / 2) + ar(L - 5, dd / 2); if (fin) o += ar(1, dg / 2) + ar(z1 + 1, D / 2, creuse(1 / e)) + ar(z2 - 1, D / 2, creuse(1 - 1 / e)) + ar(z3 - 1, d / 2) + ar(L - 1, dd / 2);
       o += po(P([[z1, tt + 0.5], [z1 + 0.5, tt], [z2 - 0.5, tt], [z2, tt + 0.5], [z2, D / 2 - 1], [z2 - 1, D / 2], [z1 + 1, D / 2], [z1, D / 2 - 1]]), "t h" + hach, 1);
       const levre = P([[z2, tb - 0.5], [z2 - 0.5, tb], [z1 + 0.5, tb], [z1, tb - 0.5]]); o += `<path class="h${hach}" style="stroke:none" d="M${[...vague, ...levre].map((q) => v(q[0]) + " " + v(q[1])).join("L")}Z"/>` + po(vague, "f") + po(levre, "t") + li(X(z1), Y(tb - 0.5), X(z1), Y(ra), "t") + li(X(z2), Y(tb - 0.5), X(z2), Y(rc), "t") + li(X(z1), Y(tt + 0.5), X(z1), Y(tb - 0.5), "t") + li(X(z2), Y(tt + 0.5), X(z2), Y(tb - 0.5), "t");
       if (fin) o += li(X(z1 + 0.5), Y(tt), X(z1 + 0.5), Y(tb), "t") + li(X(z2 - 0.5), Y(tt), X(z2 - 0.5), Y(tb), "t");
